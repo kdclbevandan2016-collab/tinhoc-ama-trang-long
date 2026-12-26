@@ -216,12 +216,15 @@
                 <th class="px-3 py-2.5">Họ và tên</th>
                 <th class="px-3 py-2.5">Lớp</th>
                 <th class="px-3 py-2.5">Bộ đề</th>
-                <th class="px-3 py-2.5">Điểm TN</th>
+                <th class="px-3 py-2.5">TN (6đ)</th>
+                <th class="px-3 py-2.5">TL/TH (4đ)</th>
+                <th class="px-3 py-2.5">Tổng (10đ)</th>
                 <th class="px-3 py-2.5">Thời gian nộp</th>
+                <th class="px-3 py-2.5 text-center">Chấm bài</th>
               </tr>
             </thead>
             <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white">
-              <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
+              <tr><td colspan="9" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
             </tbody>
           </table>
         </div>
@@ -271,6 +274,57 @@
     </div>
   </div>
 
+
+  <!-- TEACHER GRADE MODAL -->
+  <div id="gradeModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-lg font-bold text-sky-900">Chấm bài Tự luận / Thực hành</h3>
+          <p id="gradeStudentMeta" class="text-xs text-slate-600 font-semibold"></p>
+        </div>
+        <button onclick="closeModal('gradeModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3">
+        <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Đề bài đã giao cho học sinh:</div>
+        <pre id="gradePromptText" class="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+        <div class="text-[11px] font-bold text-amber-800 uppercase mb-1">Bài làm học sinh đã nhập:</div>
+        <pre id="gradeStudentAnswer" class="text-sm text-slate-900 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Điểm TN (tự động):</label>
+          <input id="gradeTNReadonly" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-sm font-bold text-sky-700">
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">Điểm Tự luận/TH (0 – 4,0):</label>
+            <button type="button" onclick="autoSuggestGrade()" class="text-[11px] font-bold text-sky-700 hover:underline">✨ Gợi ý điểm</button>
+          </div>
+          <input id="gradeTLInput" type="number" step="0.25" min="0" max="4" placeholder="Ví dụ: 3.5" class="w-full px-3 py-2 rounded-xl border-2 border-amber-400 focus:border-amber-600 focus:outline-none text-sm font-bold text-amber-900">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-700 mb-1">Nhận xét của giáo viên (không bắt buộc):</label>
+        <input id="gradeNoteInput" type="text" placeholder="Ví dụ: Trình bày tốt, gõ đúng quy định..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none">
+      </div>
+
+      <input type="hidden" id="gradeDocId">
+      <p id="gradeSaveMsg" class="text-xs font-semibold mb-2 hidden"></p>
+
+      <div class="flex gap-2">
+        <button onclick="closeModal('gradeModal')" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">Đóng</button>
+        <button onclick="saveTeacherGrade()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Lưu điểm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FIREBASE SDK & LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -286,6 +340,8 @@
       collection,
       addDoc,
       getDocs,
+      doc,
+      updateDoc,
       query,
       orderBy,
       serverTimestamp
@@ -345,6 +401,10 @@
           boDe: data.boDe,
           diemTN: Number(data.diemTN),
           tongDiemTN: Number(data.tongDiemTN),
+          deTuLuan: data.deTuLuan || "",
+          baiTuLuan: data.baiTuLuan || "",
+          diemTuLuan: null,
+          nhanXetGV: "",
           thoiGianLamGiay: Number(data.thoiGianLamGiay || 0),
           thoiGianNop: serverTimestamp()
         });
@@ -358,16 +418,30 @@
     window.loadScoresFromFirebase = async () => {
       const q = query(collection(db, "ket_qua_kiem_tra"), orderBy("thoiGianNop", "desc"));
       const snapshot = await getDocs(q);
-      return snapshot.docs.map(doc => {
-        const d = doc.data();
+      return snapshot.docs.map(dObj => {
+        const d = dObj.data();
         return {
-          id: doc.id,
+          id: dObj.id,
           ...d,
           thoiGianHienThi: d.thoiGianNop && d.thoiGianNop.toDate
             ? d.thoiGianNop.toDate().toLocaleString('vi-VN')
             : 'Vừa xong'
         };
       });
+    };
+
+    window.updateGradeInFirebase = async (docId, diemTL, nhanXet) => {
+      try {
+        const ref = doc(db, "ket_qua_kiem_tra", docId);
+        await updateDoc(ref, {
+          diemTuLuan: Number(diemTL),
+          nhanXetGV: nhanXet || ""
+        });
+        return true;
+      } catch (e) {
+        console.error("Update grade error:", e);
+        return false;
+      }
     };
   </script>
 
@@ -721,7 +795,7 @@
         html += `</div>`;
       });
 
-      html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (4,0 điểm – Học sinh làm trên máy tính / giấy)</div>`;
+      html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (4,0 điểm)</div>`;
       html += `<div class="glass-card rounded-2xl p-5 space-y-2 text-sm text-slate-700">`;
       let pIndex = 1;
       currentExam.practice.forEach(p => {
@@ -733,6 +807,20 @@
           html += `<p class="font-medium pl-4 text-slate-700">${p}</p>`;
         }
       });
+      html += `
+        <div class="mt-4 pt-4 border-t border-slate-200 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-amber-800 uppercase tracking-wider mb-1.5">Bài làm Tự luận / Ghi chú bài Thực hành (gửi thẳng về cô chấm):</label>
+            <textarea id="practiceAnswerInput" rows="5" placeholder="Nhập câu trả lời tự luận của em vào đây. (Nếu câu thực hành làm trên máy tính/vở, em có thể ghi tên tệp đã lưu hoặc tóm tắt các bước em đã làm...)" class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none text-sm font-medium bg-amber-50/30"></textarea>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-sky-900">
+              <b>Có tệp thực hành / ảnh chụp vở?</b> Em có thể dán link Google Drive/Padlet vào ô trên hoặc bấm nút bên cạnh để nộp tệp miễn phí.
+            </div>
+            <button type="button" onclick="openUploadLink()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm shrink-0">📎 Nộp tệp / ảnh bài làm</button>
+          </div>
+        </div>
+      `;
       html += `</div>`;
 
       container.innerHTML = html;
@@ -803,6 +891,17 @@
       syncEl.textContent = "Đang đồng bộ điểm lên Firebase...";
       syncEl.className = "text-xs font-semibold text-amber-700 mt-1";
 
+      const baiTL = (document.getElementById('practiceAnswerInput') ? document.getElementById('practiceAnswerInput').value.trim() : "");
+      let pIdxSave = 1;
+      const deTLFormatted = currentExam.practice.map(p => {
+        if (/^Câu\s*\d+/i.test(p.trim())) {
+          const u = p.trim().replace(/^Câu\s*\d+/i, `Câu ${pIdxSave}`);
+          pIdxSave++;
+          return u;
+        }
+        return p;
+      }).join("\n");
+
       if (window.saveScoreToFirebase) {
         const ok = await window.saveScoreToFirebase({
           hoTen: name,
@@ -812,6 +911,8 @@
           boDe: selectedSet,
           diemTN: score,
           tongDiemTN: currentExam.maxTN,
+          deTuLuan: deTLFormatted,
+          baiTuLuan: baiTL,
           thoiGianLamGiay: timeUsed
         });
         if (ok) {
@@ -914,20 +1015,128 @@
 
       const tbody = document.getElementById('teacherTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Chưa có bài nộp nào phù hợp.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500">Chưa có bài nộp nào phù hợp.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((r, i) => `
+      tbody.innerHTML = filtered.map((r, i) => {
+        const hasTL = r.diemTuLuan !== null && r.diemTuLuan !== undefined;
+        const dTN = Number(r.diemTN || 0);
+        const dTL = hasTL ? Number(r.diemTuLuan) : null;
+        const tong = hasTL ? (dTN + dTL).toFixed(2).replace('.', ',') : '—';
+        return `
         <tr class="hover:bg-sky-50">
           <td class="px-3 py-2.5 font-semibold text-slate-500">${i + 1}</td>
           <td class="px-3 py-2.5 font-bold text-slate-900">${r.hoTen}</td>
           <td class="px-3 py-2.5 font-semibold">${r.lop}</td>
           <td class="px-3 py-2.5">Khối ${r.khoi} – ${r.boDe === 'Trộn' ? 'Đề trộn' : 'Đề ' + r.boDe}</td>
-          <td class="px-3 py-2.5 font-bold text-sky-700">${Number(r.diemTN).toFixed(2).replace('.', ',')} / ${Number(r.tongDiemTN).toFixed(1).replace('.', ',')}</td>
+          <td class="px-3 py-2.5 font-bold text-sky-700">${dTN.toFixed(2).replace('.', ',')}</td>
+          <td class="px-3 py-2.5 font-bold ${hasTL ? 'text-amber-700' : 'text-slate-400'}">${hasTL ? dTL.toFixed(2).replace('.', ',') : 'Chưa chấm'}</td>
+          <td class="px-3 py-2.5 font-bold ${hasTL ? 'text-emerald-700' : 'text-slate-400'}">${tong}</td>
           <td class="px-3 py-2.5 text-xs text-slate-500">${r.thoiGianHienThi}</td>
-        </tr>
-      `).join('');
+          <td class="px-3 py-2.5 text-center">
+            <button onclick="openGradeModal('${r.id}')" class="px-2.5 py-1 rounded-lg ${hasTL ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-amber-400 text-sky-950 hover:bg-amber-300'} text-xs font-bold transition">${hasTL ? 'Sửa điểm' : 'Chấm TL'}</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+
+
+    // === CẤU HÌNH LINK NỘP TỆP / ẢNH BÀI LÀM (MIỄN PHÍ QUA GOOGLE FORM HOẶC PADLET) ===
+    // Thầy/cô dán đường link Google Form hoặc Padlet của lớp vào giữa hai dấu ngoặc kép bên dưới:
+    const UPLOAD_LINK = "https://padlet.com/senht5/nhan-gui-yeu-thuong-b4s8szj4rw7ua53k";
+
+    function openUploadLink() {
+      if (UPLOAD_LINK && UPLOAD_LINK.trim() !== "") {
+        window.open(UPLOAD_LINK.trim(), "_blank");
+      } else {
+        alert("Cô giáo chưa gắn link Google Form / Padlet. Em hãy ghi tên tệp đã lưu trên máy tính hoặc dán link bài làm vào ô Tự luận phía trên nhé!");
+      }
+    }
+
+    // Gợi ý điểm tự động theo từ khóa (dành cho câu tự luận)
+    const PRACTICE_KEYWORDS = {
+      3: ["thầy", "cô", "bố", "mẹ", "chổi", "khăn ướt", "nước", "an toàn", "đóng", "thoát", "không bấm", "tệp", "thư mục", "dưới nước", "trên cạn", "cá", "tôm", "cua", "mèo", "gà", "vịt", "notepad", "ổ d", "lưu"],
+      4: ["powerpoint", "trang 1", "trang 2", "times new roman", "arial", "đậm", "nghiêng", "đỏ", "xanh", "tím", "lưu", "ổ d", "tin hoc 4", "ảnh", "bài soạn thảo", "word", "chèn"],
+      5: ["word", "in đậm", "căn giữa", "times new roman", "arial", "hình ảnh", "nguồn", "lưu", "ổ d", "tin hoc 5", "khối 5", "paint", "thiệp"]
+    };
+
+    function autoSuggestGrade() {
+      const text = (document.getElementById('gradeStudentAnswer').textContent || "").toLowerCase();
+      const meta = document.getElementById('gradeStudentMeta').textContent || "";
+      let grade = 3;
+      if (meta.includes("Khối 4")) grade = 4;
+      else if (meta.includes("Khối 5")) grade = 5;
+
+      const kws = PRACTICE_KEYWORDS[grade] || [];
+      let matched = [];
+      kws.forEach(k => {
+        if (text.includes(k)) matched.push(k);
+      });
+
+      const msgEl = document.getElementById('gradeSaveMsg');
+      if (!text || text.includes("Học sinh chưa nhập chữ")) {
+        document.getElementById('gradeTLInput').value = 0;
+        msgEl.textContent = "Gợi ý: 0 điểm (học sinh chưa nhập nội dung).";
+        msgEl.className = "text-xs font-semibold text-amber-700 mb-2";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      // Rough heuristic: up to 4.0 points based on keyword coverage & length
+      const lenBonus = Math.min(1.0, text.length / 120);
+      const kwScore = Math.min(3.0, matched.length * 0.5);
+      const raw = Math.min(4.0, Math.round((lenBonus + kwScore) * 4) / 4);
+      document.getElementById('gradeTLInput').value = raw;
+      msgEl.textContent = `Gợi ý nhanh: ${raw.toFixed(2).replace('.', ',')}đ (khớp ${matched.length} từ khóa: ${matched.slice(0, 6).join(', ') || 'không có'}). Cô có thể sửa lại trước khi Lưu.`;
+      msgEl.className = "text-xs font-semibold text-sky-700 mb-2";
+      msgEl.classList.remove('hidden');
+    }
+
+    function openGradeModal(docId) {
+      const r = teacherScoresCache.find(x => x.id === docId);
+      if (!r) return;
+      document.getElementById('gradeDocId').value = r.id;
+      document.getElementById('gradeStudentMeta').textContent = `${r.hoTen} • Lớp ${r.lop} (Khối ${r.khoi})`;
+      document.getElementById('gradePromptText').textContent = r.deTuLuan || "(Bài nộp từ phiên bản cũ – không lưu đề tự luận)";
+      document.getElementById('gradeStudentAnswer').textContent = r.baiTuLuan ? r.baiTuLuan : "(Học sinh chưa nhập chữ vào ô tự luận)";
+      document.getElementById('gradeTNReadonly').value = `${Number(r.diemTN).toFixed(2).replace('.', ',')} / ${Number(r.tongDiemTN).toFixed(1).replace('.', ',')}`;
+      document.getElementById('gradeTLInput').value = (r.diemTuLuan !== null && r.diemTuLuan !== undefined) ? r.diemTuLuan : "";
+      document.getElementById('gradeNoteInput').value = r.nhanXetGV || "";
+      document.getElementById('gradeSaveMsg').classList.add('hidden');
+      openModal('gradeModal');
+    }
+
+    async function saveTeacherGrade() {
+      const docId = document.getElementById('gradeDocId').value;
+      const valStr = document.getElementById('gradeTLInput').value.trim();
+      const note = document.getElementById('gradeNoteInput').value.trim();
+      const msgEl = document.getElementById('gradeSaveMsg');
+      const num = parseFloat(valStr);
+      if (isNaN(num) || num < 0 || num > 4) {
+        msgEl.textContent = "Vui lòng nhập điểm từ 0 đến 4,0.";
+        msgEl.className = "text-xs font-semibold text-rose-600 mb-2";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+      msgEl.textContent = "Đang lưu điểm lên Firebase...";
+      msgEl.className = "text-xs font-semibold text-amber-700 mb-2";
+      msgEl.classList.remove('hidden');
+
+      const ok = await window.updateGradeInFirebase(docId, num, note);
+      if (ok) {
+        const idx = teacherScoresCache.findIndex(x => x.id === docId);
+        if (idx !== -1) {
+          teacherScoresCache[idx].diemTuLuan = num;
+          teacherScoresCache[idx].nhanXetGV = note;
+        }
+        renderTeacherTable();
+        closeModal('gradeModal');
+      } else {
+        msgEl.textContent = "Không lưu được (hãy kiểm tra Firestore Rules đã cho phép update chưa).";
+        msgEl.className = "text-xs font-semibold text-rose-600 mb-2";
+      }
     }
 
     function exportCSV() {
@@ -935,9 +1144,14 @@
         alert("Chưa có dữ liệu để xuất.");
         return;
       }
-      let csv = "\uFEFFSTT,Ho va ten,Lop,Khoi,Bo de,Diem TN,Tong diem TN,Thoi gian nop\n";
+      let csv = "\uFEFFSTT,Ho va ten,Lop,Khoi,Bo de,Diem TN,Diem TL/TH,Tong diem,Nhan xet GV,Bai lam TL,Thoi gian nop\n";
       teacherScoresCache.forEach((r, i) => {
-        csv += `${i + 1},"${r.hoTen}","${r.lop}",${r.khoi},${r.boDe},${r.diemTN},${r.tongDiemTN},"${r.thoiGianHienThi}"\n`;
+        const hasTL = r.diemTuLuan !== null && r.diemTuLuan !== undefined;
+        const dTL = hasTL ? Number(r.diemTuLuan) : "";
+        const tong = hasTL ? (Number(r.diemTN) + Number(r.diemTuLuan)).toFixed(2) : "";
+        const safeNote = (r.nhanXetGV || "").replace(/"/g, '""');
+        const safeBai = (r.baiTuLuan || "").replace(/"/g, '""').replace(/\n/g, ' ');
+        csv += `${i + 1},"${r.hoTen}","${r.lop}",${r.khoi},${r.boDe},${r.diemTN},${dTL},${tong},"${safeNote}","${safeBai}","${r.thoiGianHienThi}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
