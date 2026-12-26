@@ -704,8 +704,15 @@
 
       html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (Học sinh làm trên máy tính / giấy)</div>`;
       html += `<div class="glass-card rounded-2xl p-5 space-y-2 text-sm text-slate-700">`;
+      let pIndex = 1;
       currentExam.practice.forEach(p => {
-        html += `<p class="font-medium">${p}</p>`;
+        if (/^Câu\s*\d+/i.test(p.trim())) {
+          const updated = p.trim().replace(/^Câu\s*\d+/i, `Câu ${pIndex}`);
+          html += `<p class="font-bold text-slate-900 mt-2">${updated}</p>`;
+          pIndex++;
+        } else {
+          html += `<p class="font-medium pl-4 text-slate-700">${p}</p>`;
+        }
       });
       html += `</div>`;
 
