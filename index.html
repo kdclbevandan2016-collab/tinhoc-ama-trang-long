@@ -82,10 +82,10 @@
         <div class="grid grid-cols-1 gap-2.5">
           <div class="p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left">
             <div class="font-bold text-emerald-900 text-sm flex items-center justify-between">
-              <span>Đề trộn ngẫu nhiên (Nguồn: Đề 1 &amp; Đề 2)</span>
+              <span>Đề trộn ngẫu nhiên (Ngân hàng đầy đủ)</span>
               <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">35 phút • 10 điểm</span>
             </div>
-            <div class="text-xs text-emerald-700 mt-1">Mỗi lần làm bài tự động rút ngẫu nhiên đúng <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> từ 2 đề gốc và đảo vị trí đáp án A/B/C/D.</div>
+            <div class="text-xs text-emerald-700 mt-1">Mỗi lần làm bài tự động rút ngẫu nhiên đúng <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> từ toàn bộ ngân hàng đề của khối (35 phút – 10 điểm) và đảo vị trí đáp án A/B/C/D.</div>
           </div>
         </div>
       </div>
@@ -239,7 +239,7 @@
       <h3 class="text-lg font-bold text-sky-900 mb-3">Hướng dẫn làm bài</h3>
       <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
         <li>Chọn đúng <b>Khối lớp (3, 4, 5)</b>, nhập đầy đủ <b>Họ và tên</b> và <b>Lớp</b> trước khi bấm Bắt đầu.</li>
-        <li>Mỗi lượt làm bài gồm <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> (tổng 10 điểm, thời gian <b>35 phút</b>). Đề được trộn ngẫu nhiên từ Đề 1 &amp; Đề 2.</li>
+        <li>Mỗi lượt làm bài gồm <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> (tổng 10 điểm, thời gian <b>35 phút</b>). Đề được trộn ngẫu nhiên từ toàn bộ ngân hàng đề của khối.</li>
         <li><b>Phần Trắc nghiệm</b> được hệ thống chấm tự động ngay khi nộp bài.</li>
         <li><b>Phần Tự luận / Thực hành:</b> Em gõ bài làm vào ô bên dưới, hoặc bấm nút <b>Nộp tệp / ảnh bài làm</b> để tải tệp Word/PowerPoint/Paint/ảnh chụp vở lên Padlet.</li>
         <li>Kết quả sẽ tự động gửi về <b>Firebase</b> để cô giáo chấm điểm tổng hợp tại mục <b>Trang GV / Thống kê</b>.</li>
@@ -599,6 +599,157 @@
           "Câu 3 (2,0đ): Trên ổ đĩa D:, tạo cây thư mục TIN HOC 5 → KHỐI 5 → BÀI VẼ PAINT.",
           "Câu 4 (3,0đ): Mở phần mềm Microsoft Paint, vẽ một tấm thiệp chúc mừng sinh nhật và lưu tên 'Thiepchucmungsinhnhat' vào ổ D:."
         ]
+      },
+      "3_3": {
+        title: "Tin học 3 – Đề 3 (Trần Phú – Đề số 2)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Bộ phận nào dưới đây được ví như "bộ não" của máy tính để bàn?", options: ["A. Màn hình.", "B. Bàn phím.", "C. Thân máy.", "D. Chuột máy tính."], answer: 2 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Bàn phím máy tính dùng để làm gì?", options: ["A. Hiển thị kết quả làm việc của máy tính.", "B. Đưa thông tin dạng chữ và số vào máy tính.", "C. Lưu trữ dữ liệu lâu dài.", "D. Phát âm thanh ra ngoài."], answer: 1 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Khi đặt tay lên hàng phím cơ sở, hai ngón trỏ của em đặt vào hai phím nào?", options: ["A. Phím G và H.", "B. Phím D và K.", "C. Phím F và J.", "D. Phím A và ;."], answer: 2 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Thao tác nháy chuột là:", options: ["A. Nhấn nút trái chuột một lần rồi thả ngón tay.", "B. Nhấn nhanh hai lần liên tiếp nút trái chuột rồi thả ngón tay.", "C. Nhấn giữ nút trái chuột rồi di chuyển chuột.", "D. Nhấn nút phải chuột rồi thả ngón tay."], answer: 0 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Hàng phím nào nằm ở dưới cùng trong khu vực chính của bàn phím?", options: ["A. Hàng phím số.", "B. Hàng phím trên.", "C. Hàng phím cơ sở.", "D. Hàng phím chứa phím cách (Space)."], answer: 3 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Khi sử dụng Internet, em không nên làm việc nào dưới đây để đảm bảo an toàn?", options: ["A. Hỏi ý kiến bố mẹ, thầy cô trước khi xem một trang web mới.", "B. Chia sẻ mật khẩu, địa chỉ nhà và số điện thoại gia đình cho người lạ trên mạng.", "C. Tắt ngay thông báo lạ mời gọi nhận quà miễn phí.", "D. Chỉ xem các chương trình học tập, giải trí phù hợp với lứa tuổi."], answer: 1 },
+          { id: "q1i", type: "mcq", points: 0.5, text: "Câu 1i (0,5đ): Nội dung nào dưới đây trên Internet là phù hợp với lứa tuổi học sinh lớp 3?", options: ["A. Trò chơi có cảnh đánh nhau, bạo lực.", "B. Phim kinh dị, đáng sợ.", "C. Video hướng dẫn vẽ tranh, gấp giấy thủ công.", "D. Các trang quảng cáo không rõ nguồn gốc."], answer: 2 }
+        ],
+        practice: [
+          "Câu 1 (1,5đ): Điền các cụm từ (màn hình, loa, bàn phím, chuột máy tính) vào chỗ chấm: (a) Để nghe được âm thanh phát ra từ máy tính, em sử dụng thiết bị ... (b) Để xem hình ảnh, chữ viết và kết quả làm việc của máy tính, em nhìn vào ... (c) Để điều khiển con trỏ trên màn hình máy tính, em sử dụng ...",
+          "Câu 2 (3,0đ): Khởi động phần mềm Notepad, soạn thảo không dấu đoạn thơ: Em yeu mua thu / Mua thu troi xanh ngat / Gio nhe thoi qua then / Tieng chim ca liu lo / Chao ngay moi den truong.",
+          "Câu 3 (1,0đ): Lưu đoạn thơ vừa hoàn thành vào ổ đĩa D với tên “Tên học sinh và lớp”.",
+          "Câu 4 (1,0đ): Em hãy truy cập Internet và tìm kiếm một video kể chuyện cổ tích hoặc bài hát thiếu nhi phù hợp với lứa tuổi của mình."
+        ]
+      },
+      "3_4": {
+        title: "Tin học 3 – Đề 4 (Cư M'gar 2026–2027)",
+        duration: 35,
+        maxTN: 4.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Khi xem một tấm biển báo giao thông có hình vẽ và chữ ở ven đường, em đã tiếp nhận thông tin ở dạng nào?", options: ["A. Dạng chữ và dạng hình ảnh.", "B. Chỉ có dạng số.", "C. Chỉ có dạng âm thanh.", "D. Không có thông tin."], answer: 0 },
+          { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Tan học, thấy trời đổ mưa to An đã ở lại sân trường chờ bố mẹ đến đón thay vì đi bộ về nhà. Quyết định của An dựa trên việc xử lí thông tin nào?", options: ["A. Trời mưa to nên cần mang áo mưa.", "B. Đã đến giờ đi ngủ nên cần tắt đèn.", "C. Mưa to nên trú mưa và chờ người thân đón.", "D. Trời nắng gắt nên cần đội mũ."], answer: 2 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Bộ phận nào dưới đây không phải là thành phần cơ bản của máy tính để bàn?", options: ["A. Màn hình.", "B. Máy in.", "C. Thân máy.", "D. Bàn phím, chuột."], answer: 1 },
+          { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Để an toàn về điện khi sử dụng máy tính trong phòng thực hành, em cần lưu ý điều gì?", options: ["A. Chạm tay vào ổ điện bị hở dây.", "B. Dùng tay ướt cắm hoặc rút phích điện.", "C. Tự tiện di chuyển máy tính.", "D. Thực hiện theo hướng dẫn của giáo viên."], answer: 3 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Khi ngồi làm việc sai tư thế hoặc nhìn màn hình máy tính quá gần trong thời gian dài có thể gây ra điều gì?", options: ["A. Giúp gõ phím nhanh hơn.", "B. Gây mỏi mắt, đau mỏi cổ, vai, lưng.", "C. Giúp mắt sáng hơn và lưng thẳng hơn.", "D. Làm máy tính chạy nhanh hơn."], answer: 1 },
+          { id: "q6", type: "mcq", points: 0.5, text: "Câu 6 (0,5đ): Bàn phím máy tính được chia thành bao nhiêu khu vực?", options: ["A. 2", "B. 3", "C. 4", "D. 5"], answer: 2 },
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Hai phím có gai (gờ) trên hàng cơ sở là:", options: ["A. F và J.", "B. F và H.", "C. H và J.", "D. F và G."], answer: 0 },
+          { id: "q8", type: "mcq", points: 0.5, text: "Câu 8 (0,5đ): Internet giúp em làm việc gì?", options: ["A. Soạn thảo văn bản.", "B. Vẽ tranh.", "C. Tìm kiếm thông tin.", "D. Xóa ảnh trong máy tính."], answer: 2 }
+        ],
+        practice: [
+          "Câu 9 (1,0đ): Em hãy khởi động (mở) phần mềm soạn thảo văn bản, ngồi và đặt tay đúng trên bàn phím lấy hàng cơ sở làm chuẩn.",
+          "Câu 10 (3,0đ): Em hãy sử dụng bàn phím để gõ lại các cặp từ/cụm từ sau vào máy tính theo mẫu: What - Cai gi, Why - Tai sao, This - Cai nay, Someone - Ai do, Try - Co gang, Repeat - Lap lai, Come back - Quay lai, Above - Phia tren, Fast - Nhanh, Slow - Cham.",
+          "Câu 11 (2,0đ): Nhà trường tổ chức phong trào giữ gìn vệ sinh trường lớp. Em hãy sử dụng bàn phím để tự gõ một câu ngắn (gõ không có dấu tiếng Việt) nhằm nhắc nhở các bạn giữ gìn vệ sinh trường học."
+        ]
+      },
+      "4_3": {
+        title: "Tin học 4 – Đề 3 (Trần Phú – Đề số 2)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Bộ phận nào của máy tính giúp hiển thị thông tin (chữ, hình ảnh, video) cho em quan sát?", options: ["A. Bàn phím.", "B. Màn hình.", "C. Chuột máy tính.", "D. Loa."], answer: 1 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Để gõ được chữ in hoa khi không bật phím Caps Lock, em nhấn giữ phím nào kết hợp với phím chữ?", options: ["A. Ctrl.", "B. Alt.", "C. Shift.", "D. Enter."], answer: 2 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Siêu liên kết trên trang web thường có đặc điểm nhận biết nào sau đây?", options: ["A. Không bao giờ thay đổi hình dạng con trỏ chuột khi di chuyển vào.", "B. Chỉ xuất hiện ở cuối mỗi trang web.", "C. Khi di chuyển con trỏ chuột vào, con trỏ thường chuyển thành hình bàn tay.", "D. Chỉ chứa các con số."], answer: 2 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Trong kiểu gõ Telex, để gõ được chữ “ơ”, em nhấn các phím nào?", options: ["A. o và w.", "B. o và o.", "C. o và 7.", "D. o và e."], answer: 0 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Lệnh nào sau đây dùng để tạo một thư mục mới trong máy tính?", options: ["A. Delete.", "B. Rename.", "C. New Folder.", "D. Copy."], answer: 2 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để lưu văn bản đang soạn thảo trong phần mềm Microsoft Word, em nhấn tổ hợp phím nào?", options: ["A. Ctrl + C.", "B. Ctrl + V.", "C. Ctrl + S.", "D. Ctrl + P."], answer: 2 },
+          { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về hậu quả phần cứng hay phần mềm:", items: [
+            { text: "a) Để nước hoặc đồ uống rơi vào bàn phím, thân máy gây lỗi, hỏng phần cứng.", answer: "Đ" },
+            { text: "b) Vô tình xóa nhầm các tệp tin của hệ điều hành gây lỗi, hỏng phần mềm.", answer: "Đ" },
+            { text: "c) Thường xuyên rút phích cắm điện đột ngột khi máy đang chạy gây lỗi, hỏng phần cứng.", answer: "Đ" },
+            { text: "d) Cài đặt các phần mềm không rõ nguồn gốc từ Internet gây lỗi, hỏng phần cứng.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (2,0đ): Trên ổ đĩa D:, em hãy tạo cây thư mục: LOP_4 gồm 2 thư mục con là Hinh_anh và Van_ban.",
+          "Câu 4 (3,0đ): Kích hoạt Microsoft Word, gõ đoạn văn bản CHỦ ĐỀ: QUÊ HƯƠNG EM (Em yêu quê hương em, / Có hàng cây xanh mát, / Có dòng sông hiền hòa, / Em chăm ngoan học giỏi.), chèn 01 hình ảnh minh họa và lưu vào thư mục Van_ban với tên tệp là “họ tên học sinh - lớp”."
+        ]
+      },
+      "4_4": {
+        title: "Tin học 4 – Đề 4 (Trần Phú – Đề số 3)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Bộ phận nào của máy tính giúp em nhập chữ cái, con số và các kí hiệu vào máy tính?", options: ["A. Màn hình.", "B. Bàn phím.", "C. Loa.", "D. Thân máy."], answer: 1 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Phím nào trên bàn phím dùng để xóa kí tự ở bên trái con trỏ soạn thảo?", options: ["A. Enter.", "B. Shift.", "C. Backspace.", "D. Spacebar."], answer: 2 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Khi tìm kiếm thông tin trên Internet, em cần gõ gì vào ô tìm kiếm?", options: ["A. Từ khóa liên quan đến thông tin cần tìm.", "B. Tên của em.", "C. Ngày tháng năm sinh của em.", "D. Mật khẩu máy tính."], answer: 0 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Trong kiểu gõ VNI, để gõ được chữ “ă”, em nhấn các phím nào?", options: ["A. a và w.", "B. a và 6.", "C. a và 8.", "D. a và s."], answer: 2 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Để xóa một thư mục không còn dùng nữa trong máy tính, em chọn lệnh nào?", options: ["A. Open.", "B. Rename.", "C. New Folder.", "D. Delete."], answer: 3 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Trong phần mềm Microsoft Word, để căn giữa cho tiêu đề đoạn văn, em chọn nút lệnh nào?", options: ["A. Căn lề trái (Align Left).", "B. Căn giữa (Center).", "C. Căn lề phải (Align Right).", "D. Căn đều hai bên (Justify)."], answer: 1 },
+          { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về hậu quả phần cứng hay phần mềm:", items: [
+            { text: "a) Làm rơi hoặc va đập mạnh chuột máy tính xuống sàn gây lỗi, hỏng phần cứng.", answer: "Đ" },
+            { text: "b) Mở các tệp tin, đường liên kết lạ không rõ nguồn gốc trên mạng gây lỗi, hỏng phần mềm.", answer: "Đ" },
+            { text: "c) Đặt máy tính ở nơi ẩm ướt, sát cửa sổ khi trời mưa gây lỗi, hỏng phần cứng.", answer: "Đ" },
+            { text: "d) Tự ý đổi tên hoặc xóa các thư mục của người khác trên máy gây lỗi, hỏng phần cứng.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (2,0đ): Trên ổ đĩa D:, em hãy tạo cây thư mục: HOC_TAP gồm 2 thư mục con là Toan_4 và Tin_hoc_4.",
+          "Câu 4 (3,0đ): Kích hoạt Microsoft Word, gõ đoạn văn bản CHỦ ĐỀ: NGÔI TRƯỜNG CỦA EM (Ngôi trường của em / Có bao bạn hiền, / Cô thầy yêu mến / Dạy em nên người.), chèn 01 hình ảnh minh họa và lưu vào thư mục Tin_hoc_4 với tên tệp là “họ tên học sinh - lớp”."
+        ]
+      },
+      "4_5": {
+        title: "Tin học 4 – Đề 5 (Cư M'gar 2026–2027)",
+        duration: 35,
+        maxTN: 4.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Thiết bị nào sau đây là phần cứng của máy tính?", options: ["A. Phần mềm luyện gõ phím.", "B. Trình duyệt web.", "C. Chương trình soạn thảo văn bản.", "D. Bàn phím máy tính."], answer: 3 },
+          { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Thứ tự viết đúng của hàng phím cơ sở từ trái sang phải là:", options: ["A. A S D F G H J K L.", "B. A D S F G H J K L.", "C. A S D G F H J K L.", "D. A S D F G J H K L."], answer: 0 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Trên một website giới thiệu về địa phương, em gặp những dạng thông tin nào?", options: ["A. Chỉ có văn bản.", "B. Chỉ có ảnh tĩnh.", "C. Văn bản, hình ảnh, âm thanh, video.", "D. Chỉ có âm thanh."], answer: 2 },
+          { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Để tìm thông tin về "Lễ hội ở Tây Nguyên" trên Internet, tại ô tìm kiếm em nên nhập từ khóa nào?", options: ["A. Tây Nguyên.", "B. Lễ hội.", "C. Lễ hội ở Tây Nguyên.", "D. Lễ hội cà phê."], answer: 2 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Bạn An đặt ngón trỏ của tay trái vào phím D thay vì phím F khi bắt đầu gõ ở hàng phím cơ sở. Bạn An đang gặp phải lỗi gì?", options: ["A. Gõ nhầm hàng phím số.", "B. Đặt sai vị trí ngón trỏ trái trên hàng phím cơ sở.", "C. Dùng sai tay khi nhấn phím Space.", "D. Tắt nhầm màn hình máy tính."], answer: 1 },
+          { id: "q6", type: "mcq", points: 0.5, text: "Câu 6 (0,5đ): Khi nháy chuột vào một dòng chữ có gạch chân hoặc hình ảnh có biểu tượng bàn tay trên website, điều gì thường xảy ra?", options: ["A. Bàn phím ngừng hoạt động.", "B. Mở sang nội dung mới hoặc trang mới.", "C. Máy tính tự động khởi động lại.", "D. Thư mục trên máy tính bị xóa."], answer: 1 },
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Phát biểu nào sau đây đúng về thư mục?", options: ["A. Thư mục có thể chứa các thư mục con.", "B. Tệp có thể chứa các thư mục.", "C. Thư mục và tệp hoàn toàn giống nhau.", "D. Mỗi thư mục chỉ chứa được 1 tệp."], answer: 0 },
+          { id: "q8", type: "mcq", points: 0.5, text: "Câu 8 (0,5đ): Khi nhận được một bức ảnh của bạn trong lớp, em muốn chia sẻ lên mạng. Em cần làm gì?", options: ["A. Chia sẻ ngay cho mọi người.", "B. Chỉnh sửa ảnh tùy ý.", "C. Gửi cho tất cả mọi người.", "D. Xin phép bạn trước khi chia sẻ."], answer: 3 }
+        ],
+        practice: [
+          "Câu 9 (1,0đ): Em hãy tạo thư mục trên màn hình chính có cấu trúc: Họ và tên, lớp của em.",
+          "Câu 10 (1,0đ): Em hãy khởi động phần mềm trình chiếu, tạo bài trình chiếu gồm 3 trang và lưu bài trình chiếu vào thư mục em tạo được ở câu trên với tên tệp theo cấu trúc: lớp - tên của em.",
+          "Câu 11 (2,0đ): Thực hiện bài trình chiếu: Trang 1 nhập Họ và tên, lớp. Trang 2 gõ bài hát “Chiến sĩ nhỏ Điện Biên” (6 dòng). Trang 3 nhập lời cảm ơn tới người đã xem bài trình chiếu.",
+          "Câu 12 (2,0đ): Định dạng kiểu chữ, cỡ chữ, màu chữ cho bài trình chiếu đẹp mắt, dễ đọc và chèn ảnh minh họa phù hợp vào trang 2."
+        ]
+      },
+      "5_3": {
+        title: "Tin học 5 – Đề 3 (Trần Phú – Đề số 2)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Để soạn thảo văn bản trên máy tính, em sử dụng phần mềm nào sau đây?", options: ["A. Microsoft Paint.", "B. Microsoft Word.", "C. Microsoft Excel.", "D. Microsoft PowerPoint."], answer: 1 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Việc nào sau đây không phải là lợi ích của máy tính và mạng máy tính?", options: ["A. Giúp tìm kiếm thông tin nhanh chóng.", "B. Giúp trao đổi thông tin, học tập trực tuyến.", "C. Giúp chia sẻ dữ liệu và hợp tác với bạn bè.", "D. Tự làm bài tập thay cho học sinh mà không cần suy nghĩ."], answer: 3 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Khi đặt tên cho thư mục và tệp tin, em nên đặt tên như thế nào?", options: ["A. Đặt tên thật dài và chứa các kí tự đặc biệt.", "B. Đặt tên ngắn gọn, dễ nhớ, gợi mở đúng nội dung bên trong.", "C. Đặt tên giống hệt nhau cho tất cả các thư mục cùng cấp.", "D. Đặt tên tùy ý bằng các con số ngẫu nhiên."], answer: 1 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Khi muốn sử dụng một hình ảnh trên mạng để làm bài trình chiếu của mình, em cần làm gì?", options: ["A. Tự ý tải về và ghi tên mình là tác giả.", "B. Chỉ sử dụng khi được cho phép và ghi rõ nguồn gốc (tên tác giả).", "C. Chỉnh sửa lại một chút rồi đăng lên mạng nói là của mình.", "D. Sao chép về dùng mà không cần quan tâm đến bản quyền."], answer: 1 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Trong thẻ Home của phần mềm Microsoft Word, muốn căn lề (trái, phải, giữa, đều hai bên) cho đoạn văn bản, em chọn nhóm lệnh nào?", options: ["A. Clipboard.", "B. Font.", "C. Paragraph.", "D. Styles."], answer: 2 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để lưu nhanh tệp văn bản đang soạn thảo trong Word, em sử dụng tổ hợp phím nào?", options: ["A. Ctrl + S.", "B. Ctrl + O.", "C. Ctrl + N.", "D. Ctrl + P."], answer: 0 },
+          { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về chức năng các tổ hợp phím tắt trong Microsoft Word:", items: [
+            { text: "a) Ctrl + B dùng để định dạng chữ in đậm.", answer: "Đ" },
+            { text: "b) Ctrl + I dùng để định dạng chữ in nghiêng.", answer: "Đ" },
+            { text: "c) Ctrl + U dùng để định dạng chữ gạch chân.", answer: "Đ" },
+            { text: "d) Ctrl + A dùng để xóa kí tự bên trái con trỏ soạn thảo.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (2,0đ): Trên ổ đĩa D: của máy tính, em hãy tạo cây thư mục: LOP 5 gồm TIN HOC (bên trong có BAI TAP PAINT) và TOAN.",
+          "Câu 4 (3,0đ): Kích hoạt Microsoft Paint, vẽ một bức tranh chủ đề “Ngôi trường em yêu” (hoặc “Phong cảnh quê hương”) có sử dụng hình khối, tô màu và chèn chữ. Lưu bài vẽ với tên Ngoitruongemyeu vào thư mục D:\LOP 5\TIN HOC\BAI TAP PAINT."
+        ]
+      },
+      "5_4": {
+        title: "Tin học 5 – Đề 4 (Cư M'gar 2026–2027)",
+        duration: 35,
+        maxTN: 4.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Em dùng máy tính để giới thiệu về quê hương bằng cách nào?", options: ["A. Rủ bạn cùng chơi trò chơi.", "B. Soạn thảo văn bản và chèn hình ảnh.", "C. Xem hướng dẫn tập thể dục.", "D. Nghe nhạc."], answer: 1 },
+          { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Muốn tìm hiểu thông tin về các loài động vật trên một website, em nên làm gì?", options: ["A. Nhập từ khóa liên quan vào ô tìm kiếm của website.", "B. Tắt trình duyệt web.", "C. Mở phần mềm nghe nhạc.", "D. Nhấn phím Caps Lock."], answer: 0 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Khi truy cập một website, em thường nhập địa chỉ vào đâu trên trình duyệt web?", options: ["A. Thanh công cụ vẽ.", "B. Thanh trạng thái.", "C. Thanh địa chỉ.", "D. Thanh cuộn."], answer: 2 },
+          { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Khi muốn tìm kiếm thông tin về các danh lam thắng cảnh Việt Nam trên Internet, em nên làm gì để chọn được thông tin phù hợp?", options: ["A. Đọc tiêu đề và nội dung để lựa chọn thông tin phù hợp.", "B. Chỉ xem hình ảnh.", "C. Chọn kết quả bất kì.", "D. Chọn kết quả có nhiều màu sắc nhất."], answer: 0 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Công cụ nào sau đây thường được sử dụng để tìm kiếm thông tin trên Internet?", options: ["A. WordPad.", "B. Paint.", "C. Google.", "D. Máy tính bỏ túi."], answer: 2 },
+          { id: "q6", type: "mcq", points: 0.5, text: "Câu 6 (0,5đ): Vì sao cần sắp xếp các tệp vào những thư mục phù hợp?", options: ["A. Để máy tính có nhiều màu sắc hơn.", "B. Để dễ dàng quản lí và tìm kiếm tệp.", "C. Để máy tính chạy nhanh hơn.", "D. Để làm tăng dung lượng máy tính."], answer: 1 },
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Khi sử dụng Internet, hành vi nào sau đây thể hiện sự tôn trọng người khác?", options: ["A. Bình luận xúc phạm người khác.", "B. Chia sẻ thông tin sai sự thật.", "C. Tự ý đăng ảnh của bạn lên mạng.", "D. Sử dụng lời nói lịch sự khi trao đổi."], answer: 3 },
+          { id: "q8", type: "mcq", points: 0.5, text: "Câu 8 (0,5đ): Ghi rõ nguồn khi sử dụng hình ảnh của người khác trên Internet nhằm mục đích gì?", options: ["A. Giúp máy tính hoạt động nhanh hơn.", "B. Để hình ảnh không bị mất.", "C. Giúp hình ảnh đẹp hơn.", "D. Để thể hiện sự tôn trọng tác giả."], answer: 3 }
+        ],
+        practice: [
+          "Câu 9 (1,0đ): Hãy tạo thư mục trên màn hình chính có cấu trúc: Họ và tên, tên lớp của em.",
+          "Câu 10 (1,0đ): Hãy khởi động phần mềm soạn thảo văn bản và lưu bài làm vào thư mục ở câu trên với tên lưu theo cấu trúc: lớp – tên của em.",
+          "Câu 11 (2,0đ): Em hãy gõ lại bài hát “CHÚ BỘ ĐỘI VÀ CƠN MƯA” (Nhạc và lời: Tô Đông Hải) gồm 8 dòng lời bài hát.",
+          "Câu 12 (2,0đ): Định dạng Font chữ, cỡ chữ, màu chữ cho văn bản đẹp, dễ đọc và chèn ảnh minh họa phù hợp, sinh động."
+        ]
       }
     };
 
@@ -654,8 +805,9 @@
         return;
       }
 
-      const e1 = EXAMS[`${selectedGrade}_1`];
-      const e2 = EXAMS[`${selectedGrade}_2`];
+      const gradeExams = Object.keys(EXAMS)
+        .filter(k => k.startsWith(`${selectedGrade}_`))
+        .map(k => EXAMS[k]);
       
       // Shuffle helper
       const shuffle = (arr) => {
@@ -667,8 +819,8 @@
         return a;
       };
 
-      // Build Trắc nghiệm pool (exactly 6.0 points) from both sets
-      const allPool = [...e1.questions, ...e2.questions];
+      // Build Trắc nghiệm pool (exactly 6.0 points) from ALL exams of selectedGrade
+      const allPool = gradeExams.flatMap(ex => ex.questions);
       const tfPool = shuffle(allPool.filter(q => q.type === 'tf'));
       const mcqPool = shuffle(allPool.filter(q => q.type === 'mcq'));
 
@@ -712,7 +864,7 @@
       });
 
       // Pick Thực hành / Tự luận pool (4.0 points) randomly from Đề 1 or Đề 2
-      const pickPracticeSet = Math.random() < 0.5 ? e1.practice : e2.practice;
+      const pickPracticeSet = gradeExams[Math.floor(Math.random() * gradeExams.length)].practice;
       const maxTN = totalTN;
 
       currentExam = {
@@ -1057,9 +1209,9 @@
 
     // Gợi ý điểm tự động theo từ khóa (dành cho câu tự luận)
     const PRACTICE_KEYWORDS = {
-      3: ["thầy", "cô", "bố", "mẹ", "chổi", "khăn ướt", "nước", "an toàn", "đóng", "thoát", "không bấm", "tệp", "thư mục", "dưới nước", "trên cạn", "cá", "tôm", "cua", "mèo", "gà", "vịt", "notepad", "ổ d", "lưu"],
-      4: ["powerpoint", "trang 1", "trang 2", "times new roman", "arial", "đậm", "nghiêng", "đỏ", "xanh", "tím", "lưu", "ổ d", "tin hoc 4", "ảnh", "bài soạn thảo", "word", "chèn"],
-      5: ["word", "in đậm", "căn giữa", "times new roman", "arial", "hình ảnh", "nguồn", "lưu", "ổ d", "tin hoc 5", "khối 5", "paint", "thiệp"]
+      3: ["thầy", "cô", "bố", "mẹ", "chổi", "khăn ướt", "nước", "an toàn", "đóng", "thoát", "không bấm", "tệp", "thư mục", "dưới nước", "trên cạn", "cá", "tôm", "cua", "mèo", "gà", "vịt", "notepad", "ổ d", "lưu", "loa", "màn hình", "chuột", "em yeu mua thu", "what", "why", "ve sinh"],
+      4: ["powerpoint", "trang 1", "trang 2", "trang 3", "times new roman", "arial", "đậm", "nghiêng", "đỏ", "xanh", "tím", "lưu", "ổ d", "tin hoc 4", "lop_4", "hoc_tap", "hinh_anh", "van_ban", "toan_4", "tin_hoc_4", "ảnh", "bài soạn thảo", "word", "chèn", "chiến sĩ nhỏ điện biên", "cảm ơn"],
+      5: ["word", "in đậm", "căn giữa", "times new roman", "arial", "hình ảnh", "nguồn", "lưu", "ổ d", "tin hoc 5", "khối 5", "lop 5", "bai tap paint", "toan", "paint", "thiệp", "ngoitruongemyeu", "chú bộ đội và cơn mưa", "tô đông hải"]
     };
 
     function autoSuggestGrade() {
