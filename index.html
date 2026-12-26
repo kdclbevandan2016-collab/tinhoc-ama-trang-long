@@ -82,10 +82,10 @@
         <div class="grid grid-cols-1 gap-2.5">
           <div class="p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left">
             <div class="font-bold text-emerald-900 text-sm flex items-center justify-between">
-              <span>Đề trộn tổng hợp (Đề 1 + Đề 2)</span>
-              <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">45 phút</span>
+              <span>Đề trộn ngẫu nhiên (Nguồn: Đề 1 &amp; Đề 2)</span>
+              <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">35 phút • 10 điểm</span>
             </div>
-            <div class="text-xs text-emerald-700 mt-1">Tự động gộp &amp; đảo ngẫu nhiên toàn bộ câu hỏi của cả 2 đề (kèm đảo vị trí đáp án A/B/C/D)</div>
+            <div class="text-xs text-emerald-700 mt-1">Mỗi lần làm bài tự động rút ngẫu nhiên đúng <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> từ 2 đề gốc và đảo vị trí đáp án A/B/C/D.</div>
           </div>
         </div>
       </div>
@@ -593,14 +593,38 @@
         return a;
       };
 
-      // Merge questions from both sets and re-index IDs & clean original "Câu X (...):" prefix
-      const rawQuestions = [...e1.questions, ...e2.questions].map((q, idx) => {
+      // Build Trắc nghiệm pool (exactly 6.0 points) from both sets
+      const allPool = [...e1.questions, ...e2.questions];
+      const tfPool = shuffle(allPool.filter(q => q.type === 'tf'));
+      const mcqPool = shuffle(allPool.filter(q => q.type === 'mcq'));
+
+      let chosen = [];
+      let totalTN = 0;
+
+      // Pick 1 True/False question first (1.0 - 2.0 points) if available
+      if (tfPool.length > 0) {
+        const tfPick = tfPool[0];
+        chosen.push(tfPick);
+        totalTN = Math.round((totalTN + tfPick.points) * 100) / 100;
+      }
+
+      // Fill remaining points up to EXACTLY 6.0 using MCQ pool
+      for (const q of mcqPool) {
+        if (totalTN + q.points <= 6.001) {
+          chosen.push(q);
+          totalTN = Math.round((totalTN + q.points) * 100) / 100;
+          if (totalTN >= 5.999) break;
+        }
+      }
+
+      // Clone, clean prefixes, shuffle options for MCQ, then shuffle question order
+      const preparedQuestions = shuffle(chosen).map((q, idx) => {
         const cleanText = q.text.replace(/^Câu\s*\w+\s*\([^)]*\)\s*:\s*/i, '');
         const clone = JSON.parse(JSON.stringify(q));
         clone.id = `m_${idx}_${q.id}`;
-        clone.cleanText = cleanText;
+        const ptStr = clone.points.toFixed(1).replace('.', ',');
+        clone.text = `Câu ${idx + 1} (${ptStr}đ): ${cleanText}`;
         if (clone.type === 'mcq') {
-          // Strip leading "A. ", "B. ", etc. before shuffling options
           const opts = clone.options.map((o, oi) => ({
             text: o.replace(/^[A-D]\.\s*/i, ''),
             isCorrect: oi === clone.answer
@@ -613,21 +637,16 @@
         return clone;
       });
 
-      const mergedQuestions = shuffle(rawQuestions).map((q, idx) => {
-        const ptStr = q.points.toFixed(1).replace('.', ',');
-        q.text = `Câu ${idx + 1} (${ptStr}đ): ${q.cleanText}`;
-        return q;
-      });
-
-      const maxTN = Math.round(mergedQuestions.reduce((sum, q) => sum + q.points, 0) * 100) / 100;
-      const mergedPractice = [...e1.practice, ...e2.practice];
+      // Pick Thực hành / Tự luận pool (4.0 points) randomly from Đề 1 or Đề 2
+      const pickPracticeSet = Math.random() < 0.5 ? e1.practice : e2.practice;
+      const maxTN = totalTN;
 
       currentExam = {
-        title: `Tin học ${selectedGrade} – Đề trộn (Đề 1 + Đề 2)`,
-        duration: 45,
+        title: `Tin học ${selectedGrade} – Đề trộn (35 phút • 10 điểm)`,
+        duration: 35,
         maxTN: maxTN,
-        questions: mergedQuestions,
-        practice: mergedPractice
+        questions: preparedQuestions,
+        practice: pickPracticeSet
       };
       selectedSet = 'Trộn';
       document.getElementById('examTitle').textContent = currentExam.title;
@@ -702,7 +721,7 @@
         html += `</div>`;
       });
 
-      html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (Học sinh làm trên máy tính / giấy)</div>`;
+      html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (4,0 điểm – Học sinh làm trên máy tính / giấy)</div>`;
       html += `<div class="glass-card rounded-2xl p-5 space-y-2 text-sm text-slate-700">`;
       let pIndex = 1;
       currentExam.practice.forEach(p => {
