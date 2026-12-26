@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Cuối học kì I – Tin học Tiểu học (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 32px rgba(14, 116, 144, 0.12);
+    }
+    .option-label {
+      transition: all 0.18s ease;
+    }
+    .option-label:hover {
+      background-color: #f0f9ff;
+      border-color: #38bdf8;
+    }
+    .option-input:checked + .option-label {
+      background-color: #e0f2fe;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-sky-700 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-400 text-sky-900 font-bold flex items-center justify-center text-lg shadow">TH</div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base leading-tight">TIN HỌC TIỂU HỌC – AMA TRANG LƠNG</h1>
+          <p class="text-[11px] text-sky-100">Năm học 2026 – 2027 • Tích hợp Firebase</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="userBadge" class="hidden text-xs bg-emerald-500/90 text-white px-2.5 py-1 rounded-full font-semibold"></span>
+        <button onclick="openModal('guideModal')" class="text-xs sm:text-sm bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded-lg font-semibold transition">Hướng dẫn</button>
+        <button onclick="openTeacherLogin()" class="text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-sky-950 px-3 py-1.5 rounded-lg font-bold transition shadow">Trang GV / Thống kê</button>
+        <button id="logoutBtn" onclick="handleLogout()" class="hidden text-xs sm:text-sm bg-rose-500 hover:bg-rose-400 px-3 py-1.5 rounded-lg font-semibold transition">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen" class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold mb-3">
+          ★ Năm học 2026 – 2027 ★
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-sky-900">Kiểm tra cuối học kì I</h2>
+        <p class="text-slate-600 text-sm mt-1">Chọn khối lớp, bộ đề và nhập thông tin để bắt đầu làm bài</p>
+      </div>
+
+      <!-- Grade Selector -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">1. Chọn khối lớp</label>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="selectGrade(3)" id="gradeBtn3" class="grade-btn py-2.5 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-bold text-sm sm:text-base shadow-sm transition">Lớp 3</button>
+          <button type="button" onclick="selectGrade(4)" id="gradeBtn4" class="grade-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm sm:text-base hover:border-sky-400 transition">Lớp 4</button>
+          <button type="button" onclick="selectGrade(5)" id="gradeBtn5" class="grade-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm sm:text-base hover:border-sky-400 transition">Lớp 5</button>
+        </div>
+      </div>
+
+      <!-- Exam Mode Selector -->
+      <div class="mb-5">
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">2. Chế độ làm bài</label>
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left">
+            <div class="font-bold text-emerald-900 text-sm flex items-center justify-between">
+              <span>Đề trộn tổng hợp (Đề 1 + Đề 2)</span>
+              <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">45 phút</span>
+            </div>
+            <div class="text-xs text-emerald-700 mt-1">Tự động gộp &amp; đảo ngẫu nhiên toàn bộ câu hỏi của cả 2 đề (kèm đảo vị trí đáp án A/B/C/D)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Info -->
+      <div class="space-y-3 mb-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Trường</label>
+          <input id="studentSchool" type="text" value="Trường TH & THCS Ama Trang Lơng" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400 focus:outline-none text-sm font-medium bg-white">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Họ và tên học sinh <span class="text-rose-500">*</span></label>
+            <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400 focus:outline-none text-sm font-medium bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Lớp <span class="text-rose-500">*</span></label>
+            <input id="studentClass" type="text" placeholder="Ví dụ: 3A" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400 focus:outline-none text-sm font-medium bg-white">
+          </div>
+        </div>
+      </div>
+
+      <button onclick="startExam()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-lg shadow-lg transition flex items-center justify-center gap-2">
+        <span>▶</span> Bắt đầu làm bài
+      </button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden space-y-5">
+      <!-- Sticky Exam Header -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-[62px] z-40">
+        <div>
+          <h2 id="examTitle" class="font-bold text-sky-900 text-base sm:text-lg"></h2>
+          <p id="examStudentInfo" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-amber-100 border border-amber-300 text-amber-900 px-3.5 py-1.5 rounded-xl font-bold text-base sm:text-lg flex items-center gap-1.5">
+            <span>⏱</span>
+            <span id="timerDisplay">35:00</span>
+          </div>
+          <button onclick="confirmSubmit()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-sm shadow transition">Nộp bài</button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Bottom Submit -->
+      <div class="text-center pt-2 pb-6">
+        <button onclick="confirmSubmit()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg shadow-lg transition">
+          ✓ Hoàn thành & Nộp bài
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 text-3xl mb-3">★</div>
+        <h2 class="text-2xl font-bold text-sky-900">Đã nộp bài thành công!</h2>
+        <p id="resultSyncStatus" class="text-xs font-semibold text-emerald-700 mt-1">Đang đồng bộ điểm lên Firebase...</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 max-w-2xl mx-auto">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+            <div class="text-xs text-sky-700 font-semibold">Học sinh</div>
+            <div id="resName" class="font-bold text-slate-900 text-sm truncate mt-0.5"></div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+            <div class="text-xs text-sky-700 font-semibold">Lớp / Bộ đề</div>
+            <div id="resClass" class="font-bold text-slate-900 text-sm mt-0.5"></div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+            <div class="text-xs text-amber-800 font-semibold">Điểm trắc nghiệm</div>
+            <div id="resScore" class="font-bold text-amber-900 text-lg mt-0.5"></div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+            <div class="text-xs text-emerald-700 font-semibold">Thời gian làm</div>
+            <div id="resTime" class="font-bold text-emerald-900 text-lg mt-0.5"></div>
+          </div>
+        </div>
+
+        <div id="resultDetails" class="text-left space-y-3 mt-6 border-t border-slate-200 pt-5"></div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <button onclick="resetToHome()" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow transition">Làm bài khác</button>
+          <button onclick="openTeacherLogin()" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sky-950 font-bold text-sm shadow transition">Xem bảng điểm (GV)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD SCREEN -->
+    <section id="teacherScreen" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-sky-900">Bảng thống kê điểm tập trung (Giáo viên)</h2>
+            <p class="text-xs text-slate-600">Dữ liệu đồng bộ trực tiếp từ Firebase Firestore • Dự án: tinhocamatranglong</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="loadTeacherScores()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition">↻ Làm mới</button>
+            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">Xuất CSV</button>
+            <button onclick="resetToHome()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">← Quay lại</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <select id="filterGrade" onchange="renderTeacherTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="all">Tất cả khối lớp</option>
+            <option value="3">Khối 3</option>
+            <option value="4">Khối 4</option>
+            <option value="5">Khối 5</option>
+          </select>
+          <select id="filterSet" onchange="renderTeacherTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="all">Tất cả bộ đề</option>
+            <option value="1">Đề 1 (Chính thức)</option>
+            <option value="2">Đề 2 (Tham khảo)</option>
+            <option value="Trộn">Đề trộn (1+2)</option>
+          </select>
+          <input id="filterSearch" oninput="renderTeacherTable()" type="text" placeholder="Tìm theo tên hoặc lớp..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-sky-700 text-white">
+              <tr>
+                <th class="px-3 py-2.5">STT</th>
+                <th class="px-3 py-2.5">Họ và tên</th>
+                <th class="px-3 py-2.5">Lớp</th>
+                <th class="px-3 py-2.5">Bộ đề</th>
+                <th class="px-3 py-2.5">Điểm TN</th>
+                <th class="px-3 py-2.5">Thời gian nộp</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white">
+              <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GUIDE MODAL -->
+  <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-sky-900 mb-3">Hướng dẫn làm bài</h3>
+      <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+        <li>Chọn đúng <b>Khối lớp (3, 4, 5)</b> và <b>Bộ đề (Đề 1 hoặc Đề 2)</b>.</li>
+        <li>Nhập đầy đủ <b>Họ và tên</b> và <b>Lớp</b> trước khi bấm Bắt đầu.</li>
+        <li><b>Phần Trắc nghiệm</b> được hệ thống tự động chấm điểm ngay khi nộp bài.</li>
+        <li><b>Phần Tự luận / Thực hành</b> hiển thị gợi ý và biểu điểm chấm ngay sau khi nộp để học sinh đối chiếu.</li>
+        <li>Điểm số của tất cả học sinh sẽ tự động gửi về <b>Firebase</b> để thầy/cô theo dõi tại mục <b>Trang GV / Thống kê</b>.</li>
+      </ul>
+      <button onclick="closeModal('guideModal')" class="mt-5 w-full py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm">Đã hiểu</button>
+    </div>
+  </div>
+
+  <!-- TEACHER LOGIN MODAL -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-sky-900 mb-1">Đăng nhập Giáo viên</h3>
+      <p class="text-xs text-slate-500 mb-4">Sử dụng tài khoản Email/Mật khẩu đã tạo trên Firebase Authentication</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Email giáo viên</label>
+          <input id="loginEmail" type="email" placeholder="giaovien@truong.edu.vn" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu</label>
+          <input id="loginPassword" type="password" placeholder="••••••" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none">
+        </div>
+        <p id="loginError" class="text-xs text-rose-600 font-semibold hidden"></p>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <button onclick="closeModal('loginModal')" class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">Đóng</button>
+        <button onclick="handleTeacherLogin()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">Đăng nhập</button>
+      </div>
+      <div class="mt-3 text-center">
+        <button onclick="handleTeacherRegister()" class="text-xs text-sky-700 hover:underline font-semibold">Chưa có tài khoản? Đăng ký ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK & LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCoHtXUHVRdLm2bz__Pt9TqEKEKMNOnxYw",
+      authDomain: "tinhocamatranglong.firebaseapp.com",
+      projectId: "tinhocamatranglong",
+      storageBucket: "tinhocamatranglong.firebasestorage.app",
+      messagingSenderId: "285539020531",
+      appId: "1:285539020531:web:8ba3093b4d6da3ef4b5186",
+      measurementId: "G-P1ZZLXWZ36"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.fbAuth = auth;
+    window.fbDb = db;
+    window.fbCurrentUser = null;
+
+    onAuthStateChanged(auth, (user) => {
+      window.fbCurrentUser = user;
+      const badge = document.getElementById('userBadge');
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (user) {
+        badge.textContent = "GV: " + user.email;
+        badge.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+      }
+    });
+
+    window.fbLogin = async (email, password) => {
+      return await signInWithEmailAndPassword(auth, email, password);
+    };
+
+    window.fbRegister = async (email, password) => {
+      return await createUserWithEmailAndPassword(auth, email, password);
+    };
+
+    window.fbLogout = async () => {
+      return await signOut(auth);
+    };
+
+    window.saveScoreToFirebase = async (data) => {
+      try {
+        await addDoc(collection(db, "ket_qua_kiem_tra"), {
+          hoTen: data.hoTen,
+          lop: data.lop,
+          truong: data.truong,
+          khoi: Number(data.khoi),
+          boDe: data.boDe,
+          diemTN: Number(data.diemTN),
+          tongDiemTN: Number(data.tongDiemTN),
+          thoiGianLamGiay: Number(data.thoiGianLamGiay || 0),
+          thoiGianNop: serverTimestamp()
+        });
+        return true;
+      } catch (e) {
+        console.error("Firebase save error:", e);
+        return false;
+      }
+    };
+
+    window.loadScoresFromFirebase = async () => {
+      const q = query(collection(db, "ket_qua_kiem_tra"), orderBy("thoiGianNop", "desc"));
+      const snapshot = await getDocs(q);
+      return snapshot.docs.map(doc => {
+        const d = doc.data();
+        return {
+          id: doc.id,
+          ...d,
+          thoiGianHienThi: d.thoiGianNop && d.thoiGianNop.toDate
+            ? d.thoiGianNop.toDate().toLocaleString('vi-VN')
+            : 'Vừa xong'
+        };
+      });
+    };
+  </script>
+
+  <!-- EXAM DATA & APP LOGIC -->
+  <script>
+    const EXAMS = {
+      "3_1": {
+        title: "Tin học 3 – Đề 1 (Chính thức)",
+        duration: 35,
+        maxTN: 6.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Ba dạng thông tin thường gặp xung quanh em là những dạng nào?", options: ["A. Dạng chữ, dạng số, dạng mùi vị.", "B. Dạng chữ, dạng hình ảnh, dạng âm thanh.", "C. Dạng âm thanh, dạng mùi vị, dạng ánh sáng.", "D. Dạng hình ảnh, dạng số, dạng chuyển động."], answer: 1 },
+          { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Bộ phận nào của con người làm nhiệm vụ xử lí thông tin và tạo ra quyết định?", options: ["A. Đôi mắt.", "B. Đôi tai.", "C. Chân tay.", "D. Bộ não."], answer: 3 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Quan sát máy tính để bàn (1: Màn hình, 2: Thân máy, 3: Bàn phím, 4: Chuột). Đâu là tên gọi đúng?", options: ["A. Màn hình, loa, bàn phím, chuột.", "B. Màn hình, máy in, bàn phím, chuột.", "C. Màn hình, thân máy, bàn phím, chuột.", "D. Thân máy, loa, bàn phím, tai nghe."], answer: 2 },
+          { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Máy tính để bàn gồm có bốn bộ phận cơ bản nào sau đây?", options: ["A. Màn hình, máy in, bàn phím, loa.", "B. Thân máy, loa, bàn phím, tai nghe.", "C. Màn hình, thân máy, bàn phím, chuột.", "D. Màn hình, thân máy, loa, máy chiếu."], answer: 2 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Khi kết thúc buổi học, thao tác nào sau đây là đúng để tắt máy tính an toàn?", options: ["A. Rút trực tiếp phích cắm điện ra khỏi ổ cắm.", "B. Nhấn và giữ nút công tắc nguồn trên thân máy tính.", "C. Đóng các phần mềm đang mở rồi chọn Start \ Power \ Shut down.", "D. Chỉ nhấn nút tắt trên màn hình máy tính rồi ra về."], answer: 2 },
+          { id: "q6", type: "mcq", points: 0.5, text: "Câu 6 (0,5đ): Trên khu vực chính của bàn phím, hai phím có gờ là F và J nằm ở hàng phím nào và dùng để đặt ngón tay nào?", options: ["A. Hàng phím trên – ngón tay trỏ.", "B. Hàng phím cơ sở – ngón tay trỏ.", "C. Hàng phím cơ sở – ngón tay cái.", "D. Hàng phím dưới – ngón tay giữa."], answer: 1 },
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Khi truy cập Internet cùng bố mẹ ở nhà, gia đình em có thể tìm thấy thông tin nào sau đây?", options: ["A. Đọc tin tức thời sự, tìm công thức nấu ăn hoặc xem chương trình giải trí.", "B. Chỉ xem được duy nhất các tệp hình ảnh đã lưu sẵn trên máy tính.", "C. Chỉ dùng để gõ văn bản khi không có mạng máy tính.", "D. Lấy trực tiếp thức ăn và đồ uống từ màn hình máy tính."], answer: 0 },
+          { id: "q8", type: "tf", points: 1.0, text: "Câu 8 (1,0đ): Đánh giá Đúng / Sai về thông tin trên Internet:", items: [
+            { text: "a) Mọi thông tin trên Internet đều hoàn toàn phù hợp với học sinh lớp 3.", answer: "S" },
+            { text: "b) Không phải thông tin nào trên Internet cũng phù hợp với lứa tuổi của em.", answer: "Đ" },
+            { text: "c) Chỉ có người lớn mới truy cập được Internet, trẻ em không dùng được.", answer: "S" },
+            { text: "d) Thông tin trên Internet luôn luôn đúng và không cần hỏi ý kiến người lớn.", answer: "S" }
+          ]},
+          { id: "q9", type: "mcq", points: 0.5, text: "Câu 9 (0,5đ): Việc sắp xếp đồ dùng học tập và dữ liệu một cách hợp lí giúp ích cho em điều gì?", options: ["A. Làm đồ dùng học tập mới hơn.", "B. Giúp tìm nhanh, quản lí dễ.", "C. Giúp máy tính tự kết nối Internet.", "D. Tăng dung lượng ổ đĩa cứng."], answer: 1 },
+          { id: "q10", type: "mcq", points: 1.0, text: "Câu 10 (1,0đ): Biểu tượng chiếc cặp màu vàng là gì và biểu tượng tờ giấy trắng/xanh là gì?", options: ["A. Cặp vàng là tệp tin, tờ giấy là thư mục.", "B. Cặp vàng là thư mục, tờ giấy là tệp tin.", "C. Cả hai đều là thư mục.", "D. Cả hai đều là phần mềm."], answer: 1 }
+        ],
+        practice: [
+          "Câu 11 (1,0đ): Khi dây chuột chưa cắm → báo thầy/cô giáo kiểm tra (0,5đ). Vệ sinh bàn phím → dùng chổi phủi bụi, không dùng khăn ướt/xịt nước vì dễ hỏng thiết bị và mất an toàn điện (0,5đ).",
+          "Câu 12 (1,0đ): Gặp trang web có hình ảnh lạ → không bấm vào liên kết lạ (0,25đ), đóng/thoát trang web (0,25đ), báo ngay cho bố mẹ/thầy cô (0,5đ).",
+          "Câu 13 (0,5đ): Một thư mục trong máy tính có thể chứa nhiều tệp và thư mục con.",
+          "Câu 14 (1,5đ): Phân loại con vật: Nhóm dưới nước (Cá, tôm, cua) | Nhóm trên cạn (Mèo, vịt, gà)."
+        ]
+      },
+      "3_2": {
+        title: "Tin học 3 – Đề 2 (Tham khảo)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Máy tính để bàn là loại máy tính có:", options: ["A. Màn hình, thân máy, bàn phím, chuột tách rời.", "B. Màn hình gập liền bàn phím.", "C. Màn hình cảm ứng mỏng, không bàn phím rời.", "D. Kích thước nhỏ bỏ vừa túi quần."], answer: 0 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Màn hình máy tính dùng để làm gì?", options: ["A. Đưa tín hiệu vào máy tính", "B. Đưa tín hiệu ra", "C. Xử lý tín hiệu", "D. Lưu trữ dữ liệu"], answer: 1 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Trên hàng phím cơ sở có 2 phím có gai, đó là những phím nào?", options: ["A. Phím H và K", "B. Phím C và D", "C. Phím F và J", "D. Phím J và K"], answer: 2 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Nháy đúp chuột là:", options: ["A. Nhấn nhanh hai lần liên tiếp nút chuột trái rồi thả ngón tay.", "B. Nhấn nút trái chuột rồi thả ngón tay.", "C. Nhấn nút phải chuột rồi thả ngón tay.", "D. Di chuyển chuột trên mặt phẳng."], answer: 0 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Khu vực chính của bàn phím máy tính có mấy hàng phím tất cả?", options: ["A. 1", "B. 5", "C. 3", "D. 4"], answer: 1 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để bảo vệ thông tin cá nhân và gia đình, em nên làm gì khi sử dụng máy tính?", options: ["A. Đưa sở thích cá nhân lên Internet.", "B. Đăng ảnh gia đình lên Internet.", "C. Đăng thông tin cá nhân lên Internet.", "D. Cần cảnh giác khi khai báo thông tin trên những trò chơi điện tử."], answer: 3 },
+          { id: "q1i", type: "mcq", points: 0.5, text: "Câu 1i (0,5đ): Phim, chương trình nào dưới đây trên Internet không phù hợp với lứa tuổi của các em?", options: ["A. Chương trình học Toán lớp 3", "B. Phim truyện cổ tích", "C. Phim ảnh bạo lực, phim kinh dị", "D. Chương trình học Tiếng Anh lớp 3"], answer: 2 },
+          { id: "q2", type: "tf", points: 1.5, text: "Câu 2 (1,5đ): Xác định đúng/sai về thao tác chuột:", items: [
+            { text: "a) Di chuyển biểu tượng từ vị trí này sang vị trí khác dùng thao tác kéo thả chuột.", answer: "Đ" },
+            { text: "b) Để mở một phần mềm, em dùng thao tác nháy đúp chuột.", answer: "Đ" },
+            { text: "c) Để thoát khỏi phần mềm, em bấm nút X bằng thao tác di chuyển chuột.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (3,0đ): Khởi động Notepad, soạn thảo không dấu đoạn thơ 'Ngày khai trường'.",
+          "Câu 4 (1,0đ): Lưu đoạn thơ vào ổ đĩa D với tên 'Tên học sinh và lớp'.",
+          "Câu 5 (1,0đ): Truy cập Internet tìm kiếm một chương trình giải trí phù hợp lứa tuổi."
+        ]
+      },
+      "4_1": {
+        title: "Tin học 4 – Đề 1 (Chính thức)",
+        duration: 35,
+        maxTN: 6.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Biểu tượng nào sau đây là phần mềm máy tính?", options: ["A. Màn hình máy tính.", "B. Bàn phím máy tính.", "C. Phần mềm trình chiếu (PowerPoint).", "D. Chuột máy tính."], answer: 2 },
+          { id: "q2", type: "mcq", points: 1.0, text: "Câu 2 (1,0đ): Máy tính hoạt động được nhờ có sự kết hợp giữa hai thành phần nào?", options: ["A. Phần cứng và phần mềm.", "B. Màn hình và loa.", "C. Chuột và bàn phím.", "D. Thân máy và ổ đĩa."], answer: 0 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Trang web học tập 'Thế giới tự nhiên' có những loại thông tin nào?", options: ["A. Chỉ có văn bản và hình ảnh.", "B. Văn bản, hình ảnh, âm thanh/video và siêu liên kết.", "C. Chỉ có âm thanh và video.", "D. Chỉ có siêu liên kết màu xanh."], answer: 1 },
+          { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Khi nháy chuột vào dòng chữ màu xanh gạch chân 'Xem thêm tại đây', điều gì xảy ra?", options: ["A. Máy tính tự động tắt nguồn ngay lập tức.", "B. Dòng chữ đó bị xóa khỏi màn hình.", "C. Trình duyệt mở ra một trang web khác có liên quan.", "D. Âm thanh của video tự động tắt đi."], answer: 2 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Để tạo một bản sao của tệp hoặc thư mục sang vị trí khác mà vẫn giữ nguyên bản gốc, em dùng:", options: ["A. Sao chép (Copy).", "B. Di chuyển (Cut).", "C. Đổi tên (Rename).", "D. Xóa (Delete)."], answer: 0 },
+          { id: "q6", type: "tf", points: 1.0, text: "Câu 6 (1,0đ): Đúng / Sai về tìm kiếm thông tin và thao tác tệp/thư mục:", items: [
+            { text: "a) Khi tìm kiếm trên Internet, nên gõ từ khóa ngắn gọn, đúng nội dung cần tìm.", answer: "Đ" },
+            { text: "b) Thao tác nhầm với tệp/thư mục có thể làm mất thông tin hoặc lỗi chương trình.", answer: "Đ" },
+            { text: "c) Xóa nhầm một thư mục quan trọng sẽ không ảnh hưởng gì đến dữ liệu đã lưu.", answer: "S" },
+            { text: "d) Nếu không tìm thấy kết quả mong muốn, em có thể đổi từ khóa khác phù hợp hơn.", answer: "Đ" }
+          ]},
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Phần mềm nào sau đây là phần mềm miễn phí?", options: ["A. Phần mềm bắt buộc trả tiền để sử dụng.", "B. Phần mềm được tác giả cho phép sử dụng không phải trả tiền.", "C. Phần mềm sao chép lậu từ máy tính khác.", "D. Phần mềm hết hạn dùng thử và bị khóa tính năng."], answer: 1 },
+          { id: "q8", type: "mcq", points: 0.5, text: "Câu 8 (0,5đ): Vì sao chỉ nên sử dụng phần mềm có bản quyền khi được tác giả cho phép?", options: ["A. Để bảo vệ quyền lợi người tạo ra phần mềm và giữ an toàn thông tin trên máy tính.", "B. Để máy tính tự động tăng dung lượng ổ đĩa cứng.", "C. Để không cần sử dụng chuột và bàn phím.", "D. Để màn hình máy tính hiển thị sáng hơn."], answer: 0 },
+          { id: "q9", type: "mcq", points: 1.0, text: "Câu 9 (1,0đ): Trong PowerPoint, các nút B – I – U có chức năng lần lượt là gì?", options: ["A. In nghiêng – In đậm – Gạch chân.", "B. In đậm – In nghiêng – Gạch chân.", "C. Gạch chân – In đậm – In nghiêng.", "D. Gạch đầu dòng – In đậm – In nghiêng."], answer: 1 }
+        ],
+        practice: [
+          "Câu 10 (4,0đ): Tạo bài trình chiếu PowerPoint gồm 2 trang chiếu chủ đề 'GIỚI THIỆU VỀ TRƯỜNG EM'.",
+          "• Trang 1 (1,25đ): Tiêu đề (Times New Roman, 32, đậm, đỏ) & Nội dung Họ tên, lớp, trường (Times New Roman, 24, xanh).",
+          "• Trang 2 (1,75đ): Tiêu đề (Arial, 28, đậm+nghiêng, tím) & Nội dung 2 ý gạch đầu dòng (Times New Roman, 24).",
+          "• Lưu tệp đúng tên HoTen_Lop4 (0,5đ) và khởi động tạo đủ 2 trang (0,5đ)."
+        ]
+      },
+      "4_2": {
+        title: "Tin học 4 – Đề 2 (Tham khảo)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Biểu tượng của phần mềm soạn thảo văn bản Microsoft Word có màu gì và chữ cái gì?", options: ["A. Màu xanh dương, chữ W.", "B. Bảng pha màu và cọ vẽ.", "C. Màu xanh lá cây, chữ X.", "D. Màu cam đỏ, chữ P."], answer: 0 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Muốn gõ các kí tự trên của mỗi phím trên hàng phím số, em nhấn giữ phím nào?", options: ["A. Caps Lock", "B. Delete", "C. Shift", "D. Backspace"], answer: 2 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Các loại thông tin trên trang Web gồm:", options: ["A. Văn bản, hình ảnh, âm thanh, siêu liên kết.", "B. Siêu liên kết, video, hình ảnh, văn bản.", "C. Âm thanh, video, hình ảnh, văn bản.", "D. Văn bản, hình ảnh, âm thanh, video, siêu liên kết."], answer: 3 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Các kiểu gõ chữ cái Tiếng Việt em đã được học gồm:", options: ["A. Telex", "B. VIQR", "C. Telex và VNI", "D. Telex và VIQR"], answer: 2 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Lệnh nào sau đây dùng để đổi tên thư mục?", options: ["A. New Folder", "B. Rename", "C. Open", "D. Delete"], answer: 1 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để chèn hình ảnh vào văn bản Word, em thực hiện:", options: ["A. Thẻ Home -> Shapes", "B. Thẻ Home -> Picture", "C. Thẻ Insert -> Shapes", "D. Thẻ Insert -> Picture"], answer: 3 },
+          { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về hậu quả thao tác sai:", items: [
+            { text: "a) Tắt máy tính không đúng cách có thể gây lỗi, hỏng phần cứng/phần mềm.", answer: "Đ" },
+            { text: "b) Gõ bàn phím quá mạnh gây lỗi, hỏng phần cứng.", answer: "Đ" },
+            { text: "c) Xóa, đổi tên thư mục tùy tiện gây lỗi, hỏng phần mềm.", answer: "Đ" },
+            { text: "d) Rút USB khi chưa ngắt kết nối an toàn hoàn toàn không gây lỗi dữ liệu.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (2,0đ): Trên ổ đĩa D, tạo cây thư mục TIN HOC 4 gồm 2 thư mục con: Ảnh và Bài soạn thảo.",
+          "Câu 4 (3,0đ): Mở Word, gõ khổ thơ 'Cái trống trường em', chèn hình ảnh minh họa và lưu vào thư mục Bài soạn thảo."
+        ]
+      },
+      "5_1": {
+        title: "Tin học 5 – Đề 1 (Chính thức)",
+        duration: 35,
+        maxTN: 6.0,
+        questions: [
+          { id: "q1", type: "mcq", points: 0.5, text: "Câu 1 (0,5đ): Máy tính có thể giúp em thực hiện công việc nào sau đây trong học tập và đời sống?", options: ["A. Chỉ dùng để chơi trò chơi điện tử.", "B. Chỉ dùng để nghe nhạc và xem phim hoạt hình.", "C. Học tập, tìm kiếm thông tin, trao đổi và tạo sản phẩm số.", "D. Thay thế hoàn toàn con người trong mọi hoạt động."], answer: 2 },
+          { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Để chuẩn bị bài trình bày có chữ, hình ảnh và hiệu ứng giới thiệu quê hương, Minh nên dùng phần mềm nào?", options: ["A. Phần mềm luyện gõ bàn phím.", "B. Phần mềm trình chiếu (PowerPoint).", "C. Phần mềm vẽ tranh đơn giản.", "D. Phần mềm máy tính bỏ túi."], answer: 1 },
+          { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Khi muốn tìm thông tin trên website, em cần gõ từ khóa vào vị trí nào?", options: ["A. Ô tìm kiếm có biểu tượng kính lúp ở phía trên trang web.", "B. Gõ trực tiếp lên thanh tiêu đề của cửa sổ trình duyệt.", "C. Bấm chuột vào khoảng trắng trống ở lề phải.", "D. Tắt trình duyệt web rồi mở lại trang chủ."], answer: 0 },
+          { id: "q4", type: "tf", points: 1.0, text: "Câu 4 (1,0đ): Đúng / Sai về việc tìm kiếm thông tin trên website:", items: [
+            { text: "a) Từ khóa tìm kiếm cần ngắn gọn và liên quan trực tiếp đến nội dung cần tìm.", answer: "Đ" },
+            { text: "b) Mọi kết quả tìm kiếm trên website đều chính xác tuyệt đối, không cần kiểm chứng.", answer: "S" },
+            { text: "c) Có thể nháy chuột vào các liên kết màu xanh để xem trang web chi tiết.", answer: "Đ" },
+            { text: "d) Chỉ có thể tìm kiếm thông tin dạng chữ, không tìm được hình ảnh.", answer: "S" }
+          ]},
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Cách sắp xếp tệp ảnh các loài động vật nào giúp tìm nhanh và khoa học nhất?", options: ["A. Lưu tất cả lộn xộn ngoài màn hình nền.", "B. Đặt tên tất cả tệp ảnh giống hệt nhau.", "C. Tạo thư mục 'DongVat', chia thư mục con theo từng nhóm loài.", "D. Xóa bớt các tệp ảnh cũ."], answer: 2 },
+          { id: "q6", type: "mcq", points: 1.0, text: "Câu 6 (1,0đ): Trong cây thư mục ổ D: → Lop 5A → (HinhAnh, BaiTap, GioiThieu.docx), đâu là nhận định đúng?", options: ["A. GioiThieu.docx là thư mục con.", "B. D: là ổ đĩa gốc, Lop 5A là thư mục mẹ, GioiThieu.docx là tệp văn bản.", "C. HinhAnh và BaiTap là tệp tin.", "D. D: là tệp văn bản."], answer: 1 },
+          { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Từ khóa nào phù hợp nhất để tìm 'Biện pháp bảo vệ môi trường xanh – sạch – đẹp'?", options: ["A. Môi trường.", "B. Biện pháp bảo vệ môi trường xanh sạch đẹp.", "C. Xanh sạch.", "D. Bài tập lớp 5."], answer: 1 },
+          { id: "q8", type: "mcq", points: 0.5, text: "Câu 8 (0,5đ): Hành động nào thể hiện tôn trọng bản quyền nội dung thông tin của người khác?", options: ["A. Tự ý sao chép bài của bạn rồi ghi tên mình.", "B. Xin phép tác giả trước khi sử dụng và ghi rõ nguồn trích dẫn.", "C. Tải ảnh có bản quyền rồi bán lại.", "D. Chỉnh sửa tệp của bạn và chia sẻ không hỏi ý kiến."], answer: 1 },
+          { id: "q9", type: "mcq", points: 1.0, text: "Câu 9 (1,0đ): Thứ tự đúng khi sử dụng sản phẩm số của người khác trên Internet là:", options: ["A. Tôn trọng quyền sở hữu của tác giả → xin phép trước khi dùng → ghi nguồn đầy đủ.", "B. Sao chép dùng trước → không cần ghi nguồn.", "C. Đổi tên tác giả thành tên mình.", "D. Chỉ cần ghi nguồn khi bị phát hiện."], answer: 0 }
+        ],
+        practice: [
+          "Câu 10 (4,0đ): Dùng Word tạo đoạn giới thiệu ngắn về một loài vật hoặc cảnh đẹp quê hương.",
+          "• Tiêu đề in đậm, căn giữa (0,5đ); gõ 2–3 câu tiếng Việt có dấu (1,0đ).",
+          "• Phông chữ Times New Roman/Arial, cỡ 13–14 (0,5đ); chèn hình ảnh minh họa gọn gàng (0,5đ) và ghi rõ nguồn ảnh (0,5đ).",
+          "• Khởi động tạo văn bản mới (0,5đ) và lưu đúng tên TenHS_Lop5_HK1 (0,5đ)."
+        ]
+      },
+      "5_2": {
+        title: "Tin học 5 – Đề 2 (Tham khảo)",
+        duration: 40,
+        maxTN: 5.0,
+        questions: [
+          { id: "q1a", type: "mcq", points: 0.5, text: "Câu 1a (0,5đ): Biểu tượng của phần mềm Microsoft Paint là hình gì?", options: ["A. Chữ W màu xanh dương.", "B. Bảng pha màu và chiếc cọ vẽ.", "C. Chữ X màu xanh lá.", "D. Chữ P màu cam đỏ."], answer: 1 },
+          { id: "q1b", type: "mcq", points: 0.5, text: "Câu 1b (0,5đ): Máy tính có thể giúp em làm gì?", options: ["A. Đi học.", "B. Trao đổi thông tin.", "C. Tìm bạn bè.", "D. Tìm kiếm, trao đổi thông tin, hợp tác với bạn bè và tạo ra sản phẩm số."], answer: 3 },
+          { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Tạo cây thư mục với cấu trúc hợp lí giúp em điều gì?", options: ["A. Tìm kiếm thông tin một cách dễ dàng, nhanh chóng.", "B. Không giúp ích gì.", "C. Có cây thư mục đẹp.", "D. Khó tìm thấy thông tin."], answer: 0 },
+          { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Chỉ được sử dụng nội dung thông tin của người khác khi nào?", options: ["A. Chưa được cho phép.", "B. Được cho phép.", "C. Tự ý sử dụng.", "D. Sao chép nội dung thông tin."], answer: 1 },
+          { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Để định dạng kí tự trong Word, em chọn dải lệnh nào trong thẻ Home?", options: ["A. Clipboard", "B. Font", "C. Paragraph", "D. Styles"], answer: 1 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Muốn quay lại thao tác vừa thực hiện, em nhấn tổ hợp phím nào?", options: ["A. Ctrl + X", "B. Ctrl + C", "C. Ctrl + V", "D. Ctrl + Z"], answer: 3 },
+          { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về các tổ hợp phím tắt:", items: [
+            { text: "a) Ctrl + X dùng để cắt khối văn bản đã chọn.", answer: "Đ" },
+            { text: "b) Ctrl + V dùng để dán khối văn bản đã chọn.", answer: "Đ" },
+            { text: "c) Ctrl + C dùng để sao chép khối văn bản đã chọn.", answer: "Đ" },
+            { text: "d) Ctrl + Z dùng để chọn toàn bộ văn bản.", answer: "S" }
+          ]}
+        ],
+        practice: [
+          "Câu 3 (2,0đ): Trên ổ đĩa D:, tạo cây thư mục TIN HOC 5 → KHỐI 5 → BÀI VẼ PAINT.",
+          "Câu 4 (3,0đ): Mở phần mềm Microsoft Paint, vẽ một tấm thiệp chúc mừng sinh nhật và lưu tên 'Thiepchucmungsinhnhat' vào ổ D:."
+        ]
+      }
+    };
+
+    let selectedGrade = 3;
+    let selectedSet = 1;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let totalDurationSeconds = 0;
+    let currentExam = null;
+    let teacherScoresCache = [];
+
+    function selectGrade(g) {
+      selectedGrade = g;
+      [3, 4, 5].forEach(num => {
+        const btn = document.getElementById('gradeBtn' + num);
+        if (num === g) {
+          btn.className = "grade-btn py-2.5 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-bold text-sm sm:text-base shadow-sm transition";
+        } else {
+          btn.className = "grade-btn py-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm sm:text-base hover:border-sky-400 transition";
+        }
+      });
+    }
+
+    function selectSet(s) {
+      selectedSet = s;
+      [1, 2].forEach(num => {
+        const btn = document.getElementById('setBtn' + num);
+        if (num === s) {
+          btn.className = "set-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition";
+          btn.querySelector('div').className = "font-bold text-emerald-900 text-sm";
+        } else {
+          btn.className = "set-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-emerald-400 transition";
+          btn.querySelector('div').className = "font-bold text-slate-800 text-sm";
+        }
+      });
+    }
+
+    function showSection(id) {
+      ['welcomeScreen', 'examScreen', 'resultScreen', 'teacherScreen'].forEach(sec => {
+        document.getElementById(sec).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExam() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+
+      if (!name || !cls) {
+        alert("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!");
+        return;
+      }
+
+      const e1 = EXAMS[`${selectedGrade}_1`];
+      const e2 = EXAMS[`${selectedGrade}_2`];
+      
+      // Shuffle helper
+      const shuffle = (arr) => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      // Merge questions from both sets and re-index IDs & clean original "Câu X (...):" prefix
+      const rawQuestions = [...e1.questions, ...e2.questions].map((q, idx) => {
+        const cleanText = q.text.replace(/^Câu\s*\w+\s*\([^)]*\)\s*:\s*/i, '');
+        const clone = JSON.parse(JSON.stringify(q));
+        clone.id = `m_${idx}_${q.id}`;
+        clone.cleanText = cleanText;
+        if (clone.type === 'mcq') {
+          // Strip leading "A. ", "B. ", etc. before shuffling options
+          const opts = clone.options.map((o, oi) => ({
+            text: o.replace(/^[A-D]\.\s*/i, ''),
+            isCorrect: oi === clone.answer
+          }));
+          const shuffledOpts = shuffle(opts);
+          const letters = ['A', 'B', 'C', 'D'];
+          clone.options = shuffledOpts.map((o, oi) => `${letters[oi]}. ${o.text}`);
+          clone.answer = shuffledOpts.findIndex(o => o.isCorrect);
+        }
+        return clone;
+      });
+
+      const mergedQuestions = shuffle(rawQuestions).map((q, idx) => {
+        const ptStr = q.points.toFixed(1).replace('.', ',');
+        q.text = `Câu ${idx + 1} (${ptStr}đ): ${q.cleanText}`;
+        return q;
+      });
+
+      const maxTN = Math.round(mergedQuestions.reduce((sum, q) => sum + q.points, 0) * 100) / 100;
+      const mergedPractice = [...e1.practice, ...e2.practice];
+
+      currentExam = {
+        title: `Tin học ${selectedGrade} – Đề trộn (Đề 1 + Đề 2)`,
+        duration: 45,
+        maxTN: maxTN,
+        questions: mergedQuestions,
+        practice: mergedPractice
+      };
+      selectedSet = 'Trộn';
+      document.getElementById('examTitle').textContent = currentExam.title;
+      document.getElementById('examStudentInfo').textContent = `${name} • Lớp ${cls} • ${school}`;
+
+      renderQuestions();
+      totalDurationSeconds = currentExam.duration * 60;
+      remainingSeconds = totalDurationSeconds;
+      updateTimerDisplay();
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          alert("Đã hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+          submitExam();
+        }
+      }, 1000);
+
+      showSection('examScreen');
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const s = Math.max(0, remainingSeconds) % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      let html = `<div class="bg-sky-700 text-white px-4 py-2 rounded-xl font-bold text-sm">I. PHẦN TRẮC NGHIỆM (${currentExam.maxTN.toFixed(1).replace('.', ',')} điểm)</div>`;
+
+      currentExam.questions.forEach((q, idx) => {
+        html += `<div class="glass-card rounded-2xl p-5">`;
+        html += `<p class="font-bold text-slate-900 mb-3">${q.text}</p>`;
+
+        if (q.type === 'mcq') {
+          html += `<div class="space-y-2">`;
+          q.options.forEach((opt, oi) => {
+            html += `
+              <label class="block cursor-pointer">
+                <input type="radio" name="${q.id}" value="${oi}" class="option-input hidden">
+                <div class="option-label px-4 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-medium bg-white">${opt}</div>
+              </label>
+            `;
+          });
+          html += `</div>`;
+        } else if (q.type === 'tf') {
+          html += `<div class="space-y-2.5">`;
+          q.items.forEach((item, ii) => {
+            html += `
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-sm font-medium">${item.text}</span>
+                <div class="flex gap-2 shrink-0">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="${q.id}_${ii}" value="Đ" class="option-input hidden">
+                    <div class="option-label px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white">Đúng</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="${q.id}_${ii}" value="S" class="option-input hidden">
+                    <div class="option-label px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white">Sai</div>
+                  </label>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+        html += `</div>`;
+      });
+
+      html += `<div class="bg-amber-500 text-white px-4 py-2 rounded-xl font-bold text-sm mt-6">II. PHẦN TỰ LUẬN / THỰC HÀNH (Học sinh làm trên máy tính / giấy)</div>`;
+      html += `<div class="glass-card rounded-2xl p-5 space-y-2 text-sm text-slate-700">`;
+      currentExam.practice.forEach(p => {
+        html += `<p class="font-medium">${p}</p>`;
+      });
+      html += `</div>`;
+
+      container.innerHTML = html;
+    }
+
+    function confirmSubmit() {
+      if (confirm("Em có chắc chắn muốn nộp bài không?")) {
+        submitExam();
+      }
+    }
+
+    async function submitExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      const timeUsed = totalDurationSeconds - Math.max(0, remainingSeconds);
+      const m = Math.floor(timeUsed / 60);
+      const s = timeUsed % 60;
+
+      let score = 0;
+      let detailsHtml = `<h3 class="font-bold text-sky-900 text-base mb-2">Chi tiết đáp án trắc nghiệm:</h3>`;
+
+      currentExam.questions.forEach(q => {
+        if (q.type === 'mcq') {
+          const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+          const userVal = checked ? Number(checked.value) : -1;
+          const isRight = userVal === q.answer;
+          if (isRight) score += q.points;
+          detailsHtml += `
+            <div class="p-3 rounded-xl border ${isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-sm">
+              <div class="font-bold">${isRight ? '✓' : '✗'} ${q.text}</div>
+              <div class="text-xs mt-1 text-slate-700">Đáp án đúng: <b>${q.options[q.answer]}</b></div>
+            </div>
+          `;
+        } else if (q.type === 'tf') {
+          let subScore = 0;
+          const perItem = q.points / q.items.length;
+          let itemNotes = [];
+          q.items.forEach((item, ii) => {
+            const checked = document.querySelector(`input[name="${q.id}_${ii}"]:checked`);
+            const userVal = checked ? checked.value : "";
+            const ok = userVal === item.answer;
+            if (ok) subScore += perItem;
+            itemNotes.push(`${ok ? '✓' : '✗'} Ý ${ii + 1}: <b>${item.answer === 'Đ' ? 'Đúng' : 'Sai'}</b>`);
+          });
+          score += subScore;
+          detailsHtml += `
+            <div class="p-3 rounded-xl border bg-slate-50 border-slate-200 text-sm">
+              <div class="font-bold">${q.text} (${subScore.toFixed(2).replace('.', ',')}đ)</div>
+              <div class="text-xs mt-1 text-slate-700 flex flex-wrap gap-3">${itemNotes.join('')}</div>
+            </div>
+          `;
+        }
+      });
+
+      score = Math.round(score * 100) / 100;
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+
+      document.getElementById('resName').textContent = name;
+      document.getElementById('resClass').textContent = `Lớp ${cls} • ${selectedSet === 'Trộn' ? 'Đề trộn' : 'Đề ' + selectedSet}`;
+      document.getElementById('resScore').textContent = `${score.toFixed(2).replace('.', ',')} / ${currentExam.maxTN.toFixed(1).replace('.', ',')}`;
+      document.getElementById('resTime').textContent = `${m}p ${s}s`;
+      document.getElementById('resultDetails').innerHTML = detailsHtml;
+
+      showSection('resultScreen');
+
+      const syncEl = document.getElementById('resultSyncStatus');
+      syncEl.textContent = "Đang đồng bộ điểm lên Firebase...";
+      syncEl.className = "text-xs font-semibold text-amber-700 mt-1";
+
+      if (window.saveScoreToFirebase) {
+        const ok = await window.saveScoreToFirebase({
+          hoTen: name,
+          lop: cls,
+          truong: school,
+          khoi: selectedGrade,
+          boDe: selectedSet,
+          diemTN: score,
+          tongDiemTN: currentExam.maxTN,
+          thoiGianLamGiay: timeUsed
+        });
+        if (ok) {
+          syncEl.textContent = "✓ Đã lưu điểm thành công lên hệ thống Firebase!";
+          syncEl.className = "text-xs font-semibold text-emerald-700 mt-1";
+        } else {
+          syncEl.textContent = "⚠ Không thể kết nối Firebase (vui lòng kiểm tra Firestore Rules hoặc mạng Internet).";
+          syncEl.className = "text-xs font-semibold text-rose-600 mt-1";
+        }
+      }
+    }
+
+    function resetToHome() {
+      if (timerInterval) clearInterval(timerInterval);
+      showSection('welcomeScreen');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openTeacherLogin() {
+      if (window.fbCurrentUser) {
+        showSection('teacherScreen');
+        loadTeacherScores();
+      } else {
+        document.getElementById('loginError').classList.add('hidden');
+        openModal('loginModal');
+      }
+    }
+
+    async function handleTeacherLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+      try {
+        await window.fbLogin(email, pass);
+        closeModal('loginModal');
+        showSection('teacherScreen');
+        loadTeacherScores();
+      } catch (e) {
+        errEl.textContent = "Sai email/mật khẩu hoặc tài khoản chưa tồn tại.";
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleTeacherRegister() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+      if (!email || pass.length < 6) {
+        errEl.textContent = "Nhập email hợp lệ và mật khẩu tối thiểu 6 ký tự.";
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        await window.fbRegister(email, pass);
+        closeModal('loginModal');
+        showSection('teacherScreen');
+        loadTeacherScores();
+      } catch (e) {
+        errEl.textContent = "Không thể đăng ký: " + (e.message || "Lỗi Firebase.");
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleLogout() {
+      await window.fbLogout();
+      resetToHome();
+    }
+
+    async function loadTeacherScores() {
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu từ Firebase...</td></tr>`;
+      try {
+        teacherScoresCache = await window.loadScoresFromFirebase();
+        renderTeacherTable();
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-rose-600 font-semibold">Lỗi tải dữ liệu. Hãy kiểm tra quyền truy cập Firestore Database.</td></tr>`;
+      }
+    }
+
+    function renderTeacherTable() {
+      const g = document.getElementById('filterGrade').value;
+      const s = document.getElementById('filterSet').value;
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+      const filtered = teacherScoresCache.filter(row => {
+        if (g !== 'all' && String(row.khoi) !== g) return false;
+        if (s !== 'all' && String(row.boDe) !== s) return false;
+        if (q && !(String(row.hoTen).toLowerCase().includes(q) || String(row.lop).toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('teacherTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Chưa có bài nộp nào phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => `
+        <tr class="hover:bg-sky-50">
+          <td class="px-3 py-2.5 font-semibold text-slate-500">${i + 1}</td>
+          <td class="px-3 py-2.5 font-bold text-slate-900">${r.hoTen}</td>
+          <td class="px-3 py-2.5 font-semibold">${r.lop}</td>
+          <td class="px-3 py-2.5">Khối ${r.khoi} – ${r.boDe === 'Trộn' ? 'Đề trộn' : 'Đề ' + r.boDe}</td>
+          <td class="px-3 py-2.5 font-bold text-sky-700">${Number(r.diemTN).toFixed(2).replace('.', ',')} / ${Number(r.tongDiemTN).toFixed(1).replace('.', ',')}</td>
+          <td class="px-3 py-2.5 text-xs text-slate-500">${r.thoiGianHienThi}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      if (teacherScoresCache.length === 0) {
+        alert("Chưa có dữ liệu để xuất.");
+        return;
+      }
+      let csv = "\uFEFFSTT,Ho va ten,Lop,Khoi,Bo de,Diem TN,Tong diem TN,Thoi gian nop\n";
+      teacherScoresCache.forEach((r, i) => {
+        csv += `${i + 1},"${r.hoTen}","${r.lop}",${r.khoi},${r.boDe},${r.diemTN},${r.tongDiemTN},"${r.thoiGianHienThi}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ket-qua-tin-hoc-ama-trang-long.csv';
+      a.click();
+    }
+  </script>
+</body>
+</html>
