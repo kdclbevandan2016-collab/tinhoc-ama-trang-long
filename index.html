@@ -238,11 +238,11 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <h3 class="text-lg font-bold text-sky-900 mb-3">Hướng dẫn làm bài</h3>
       <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
-        <li>Chọn đúng <b>Khối lớp (3, 4, 5)</b> và <b>Bộ đề (Đề 1 hoặc Đề 2)</b>.</li>
-        <li>Nhập đầy đủ <b>Họ và tên</b> và <b>Lớp</b> trước khi bấm Bắt đầu.</li>
-        <li><b>Phần Trắc nghiệm</b> được hệ thống tự động chấm điểm ngay khi nộp bài.</li>
-        <li><b>Phần Tự luận / Thực hành</b> hiển thị gợi ý và biểu điểm chấm ngay sau khi nộp để học sinh đối chiếu.</li>
-        <li>Điểm số của tất cả học sinh sẽ tự động gửi về <b>Firebase</b> để thầy/cô theo dõi tại mục <b>Trang GV / Thống kê</b>.</li>
+        <li>Chọn đúng <b>Khối lớp (3, 4, 5)</b>, nhập đầy đủ <b>Họ và tên</b> và <b>Lớp</b> trước khi bấm Bắt đầu.</li>
+        <li>Mỗi lượt làm bài gồm <b>6,0đ Trắc nghiệm + 4,0đ Thực hành/Tự luận</b> (tổng 10 điểm, thời gian <b>35 phút</b>). Đề được trộn ngẫu nhiên từ Đề 1 &amp; Đề 2.</li>
+        <li><b>Phần Trắc nghiệm</b> được hệ thống chấm tự động ngay khi nộp bài.</li>
+        <li><b>Phần Tự luận / Thực hành:</b> Em gõ bài làm vào ô bên dưới, hoặc bấm nút <b>Nộp tệp / ảnh bài làm</b> để tải tệp Word/PowerPoint/Paint/ảnh chụp vở lên Padlet.</li>
+        <li>Kết quả sẽ tự động gửi về <b>Firebase</b> để cô giáo chấm điểm tổng hợp tại mục <b>Trang GV / Thống kê</b>.</li>
       </ul>
       <button onclick="closeModal('guideModal')" class="mt-5 w-full py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm">Đã hiểu</button>
     </div>
@@ -457,7 +457,7 @@
           { id: "q2", type: "mcq", points: 0.5, text: "Câu 2 (0,5đ): Bộ phận nào của con người làm nhiệm vụ xử lí thông tin và tạo ra quyết định?", options: ["A. Đôi mắt.", "B. Đôi tai.", "C. Chân tay.", "D. Bộ não."], answer: 3 },
           { id: "q3", type: "mcq", points: 0.5, text: "Câu 3 (0,5đ): Quan sát máy tính để bàn (1: Màn hình, 2: Thân máy, 3: Bàn phím, 4: Chuột). Đâu là tên gọi đúng?", options: ["A. Màn hình, loa, bàn phím, chuột.", "B. Màn hình, máy in, bàn phím, chuột.", "C. Màn hình, thân máy, bàn phím, chuột.", "D. Thân máy, loa, bàn phím, tai nghe."], answer: 2 },
           { id: "q4", type: "mcq", points: 0.5, text: "Câu 4 (0,5đ): Máy tính để bàn gồm có bốn bộ phận cơ bản nào sau đây?", options: ["A. Màn hình, máy in, bàn phím, loa.", "B. Thân máy, loa, bàn phím, tai nghe.", "C. Màn hình, thân máy, bàn phím, chuột.", "D. Màn hình, thân máy, loa, máy chiếu."], answer: 2 },
-          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Khi kết thúc buổi học, thao tác nào sau đây là đúng để tắt máy tính an toàn?", options: ["A. Rút trực tiếp phích cắm điện ra khỏi ổ cắm.", "B. Nhấn và giữ nút công tắc nguồn trên thân máy tính.", "C. Đóng các phần mềm đang mở rồi chọn Start \ Power \ Shut down.", "D. Chỉ nhấn nút tắt trên màn hình máy tính rồi ra về."], answer: 2 },
+          { id: "q5", type: "mcq", points: 0.5, text: "Câu 5 (0,5đ): Khi kết thúc buổi học, thao tác nào sau đây là đúng để tắt máy tính an toàn?", options: ["A. Rút trực tiếp phích cắm điện ra khỏi ổ cắm.", "B. Nhấn và giữ nút công tắc nguồn trên thân máy tính.", "C. Đóng các phần mềm đang mở rồi chọn Start → Power → Shut down.", "D. Chỉ nhấn nút tắt trên màn hình máy tính rồi ra về."], answer: 2 },
           { id: "q6", type: "mcq", points: 0.5, text: "Câu 6 (0,5đ): Trên khu vực chính của bàn phím, hai phím có gờ là F và J nằm ở hàng phím nào và dùng để đặt ngón tay nào?", options: ["A. Hàng phím trên – ngón tay trỏ.", "B. Hàng phím cơ sở – ngón tay trỏ.", "C. Hàng phím cơ sở – ngón tay cái.", "D. Hàng phím dưới – ngón tay giữa."], answer: 1 },
           { id: "q7", type: "mcq", points: 0.5, text: "Câu 7 (0,5đ): Khi truy cập Internet cùng bố mẹ ở nhà, gia đình em có thể tìm thấy thông tin nào sau đây?", options: ["A. Đọc tin tức thời sự, tìm công thức nấu ăn hoặc xem chương trình giải trí.", "B. Chỉ xem được duy nhất các tệp hình ảnh đã lưu sẵn trên máy tính.", "C. Chỉ dùng để gõ văn bản khi không có mạng máy tính.", "D. Lấy trực tiếp thức ăn và đồ uống từ màn hình máy tính."], answer: 0 },
           { id: "q8", type: "tf", points: 1.0, text: "Câu 8 (1,0đ): Đánh giá Đúng / Sai về thông tin trên Internet:", items: [
@@ -470,10 +470,10 @@
           { id: "q10", type: "mcq", points: 1.0, text: "Câu 10 (1,0đ): Biểu tượng chiếc cặp màu vàng là gì và biểu tượng tờ giấy trắng/xanh là gì?", options: ["A. Cặp vàng là tệp tin, tờ giấy là thư mục.", "B. Cặp vàng là thư mục, tờ giấy là tệp tin.", "C. Cả hai đều là thư mục.", "D. Cả hai đều là phần mềm."], answer: 1 }
         ],
         practice: [
-          "Câu 11 (1,0đ): Khi dây chuột chưa cắm → báo thầy/cô giáo kiểm tra (0,5đ). Vệ sinh bàn phím → dùng chổi phủi bụi, không dùng khăn ướt/xịt nước vì dễ hỏng thiết bị và mất an toàn điện (0,5đ).",
-          "Câu 12 (1,0đ): Gặp trang web có hình ảnh lạ → không bấm vào liên kết lạ (0,25đ), đóng/thoát trang web (0,25đ), báo ngay cho bố mẹ/thầy cô (0,5đ).",
-          "Câu 13 (0,5đ): Một thư mục trong máy tính có thể chứa nhiều tệp và thư mục con.",
-          "Câu 14 (1,5đ): Phân loại con vật: Nhóm dưới nước (Cá, tôm, cua) | Nhóm trên cạn (Mèo, vịt, gà)."
+          "Câu 11 (1,0đ): Khi sử dụng máy tính ở phòng máy, nếu thấy dây chuột chưa cắm thì em nên làm gì? Và khi muốn vệ sinh bàn phím, em nên làm như thế nào để đảm bảo an toàn?",
+          "Câu 12 (1,0đ): Nếu đang xem Internet mà vô tình gặp trang web có hình ảnh lạ, không phù hợp, em sẽ xử lí như thế nào?",
+          "Câu 13 (0,5đ): Một thư mục trong máy tính có thể chứa những gì bên trong?",
+          "Câu 14 (1,5đ): Em hãy sắp xếp các con vật sau vào 2 nhóm phù hợp (Nhóm dưới nước và Nhóm trên cạn): Cá, mèo, tôm, vịt, cua, gà."
         ]
       },
       "3_2": {
@@ -522,9 +522,9 @@
         ],
         practice: [
           "Câu 10 (4,0đ): Tạo bài trình chiếu PowerPoint gồm 2 trang chiếu chủ đề 'GIỚI THIỆU VỀ TRƯỜNG EM'.",
-          "• Trang 1 (1,25đ): Tiêu đề (Times New Roman, 32, đậm, đỏ) & Nội dung Họ tên, lớp, trường (Times New Roman, 24, xanh).",
-          "• Trang 2 (1,75đ): Tiêu đề (Arial, 28, đậm+nghiêng, tím) & Nội dung 2 ý gạch đầu dòng (Times New Roman, 24).",
-          "• Lưu tệp đúng tên HoTen_Lop4 (0,5đ) và khởi động tạo đủ 2 trang (0,5đ)."
+          "• Trang 1: Tiêu đề (phông Times New Roman, cỡ 32, in đậm, màu đỏ) và nội dung gồm Họ tên, lớp, trường (phông Times New Roman, cỡ 24, màu xanh).",
+          "• Trang 2: Tiêu đề (phông Arial, cỡ 28, in đậm và nghiêng, màu tím) và nội dung trình bày thành 2 ý gạch đầu dòng (phông Times New Roman, cỡ 24).",
+          "• Lưu tệp đúng tên theo cú pháp: HoTen_Lop4."
         ]
       },
       "4_2": {
@@ -537,7 +537,7 @@
           { id: "q1c", type: "mcq", points: 0.5, text: "Câu 1c (0,5đ): Các loại thông tin trên trang Web gồm:", options: ["A. Văn bản, hình ảnh, âm thanh, siêu liên kết.", "B. Siêu liên kết, video, hình ảnh, văn bản.", "C. Âm thanh, video, hình ảnh, văn bản.", "D. Văn bản, hình ảnh, âm thanh, video, siêu liên kết."], answer: 3 },
           { id: "q1d", type: "mcq", points: 0.5, text: "Câu 1d (0,5đ): Các kiểu gõ chữ cái Tiếng Việt em đã được học gồm:", options: ["A. Telex", "B. VIQR", "C. Telex và VNI", "D. Telex và VIQR"], answer: 2 },
           { id: "q1e", type: "mcq", points: 0.5, text: "Câu 1e (0,5đ): Lệnh nào sau đây dùng để đổi tên thư mục?", options: ["A. New Folder", "B. Rename", "C. Open", "D. Delete"], answer: 1 },
-          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để chèn hình ảnh vào văn bản Word, em thực hiện:", options: ["A. Thẻ Home -> Shapes", "B. Thẻ Home -> Picture", "C. Thẻ Insert -> Shapes", "D. Thẻ Insert -> Picture"], answer: 3 },
+          { id: "q1g", type: "mcq", points: 0.5, text: "Câu 1g (0,5đ): Để chèn hình ảnh vào văn bản Word, em thực hiện:", options: ["A. Thẻ Home → Shapes", "B. Thẻ Home → Picture", "C. Thẻ Insert → Shapes", "D. Thẻ Insert → Picture"], answer: 3 },
           { id: "q2", type: "tf", points: 2.0, text: "Câu 2 (2,0đ): Đánh giá Đúng / Sai về hậu quả thao tác sai:", items: [
             { text: "a) Tắt máy tính không đúng cách có thể gây lỗi, hỏng phần cứng/phần mềm.", answer: "Đ" },
             { text: "b) Gõ bàn phím quá mạnh gây lỗi, hỏng phần cứng.", answer: "Đ" },
@@ -571,10 +571,10 @@
           { id: "q9", type: "mcq", points: 1.0, text: "Câu 9 (1,0đ): Thứ tự đúng khi sử dụng sản phẩm số của người khác trên Internet là:", options: ["A. Tôn trọng quyền sở hữu của tác giả → xin phép trước khi dùng → ghi nguồn đầy đủ.", "B. Sao chép dùng trước → không cần ghi nguồn.", "C. Đổi tên tác giả thành tên mình.", "D. Chỉ cần ghi nguồn khi bị phát hiện."], answer: 0 }
         ],
         practice: [
-          "Câu 10 (4,0đ): Dùng Word tạo đoạn giới thiệu ngắn về một loài vật hoặc cảnh đẹp quê hương.",
-          "• Tiêu đề in đậm, căn giữa (0,5đ); gõ 2–3 câu tiếng Việt có dấu (1,0đ).",
-          "• Phông chữ Times New Roman/Arial, cỡ 13–14 (0,5đ); chèn hình ảnh minh họa gọn gàng (0,5đ) và ghi rõ nguồn ảnh (0,5đ).",
-          "• Khởi động tạo văn bản mới (0,5đ) và lưu đúng tên TenHS_Lop5_HK1 (0,5đ)."
+          "Câu 10 (4,0đ): Sử dụng phần mềm Word để tạo một đoạn văn bản giới thiệu ngắn về một loài vật hoặc cảnh đẹp quê hương.",
+          "• Tiêu đề in đậm, căn giữa; nội dung gõ 2–3 câu tiếng Việt có dấu.",
+          "• Định dạng phông chữ Times New Roman hoặc Arial, cỡ chữ 13–14; chèn hình ảnh minh họa gọn gàng và ghi rõ nguồn ảnh.",
+          "• Lưu tệp đúng tên theo cú pháp: TenHS_Lop5_HK1."
         ]
       },
       "5_2": {
@@ -992,12 +992,12 @@
 
     async function loadTeacherScores() {
       const tbody = document.getElementById('teacherTableBody');
-      tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu từ Firebase...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500">Đang tải dữ liệu từ Firebase...</td></tr>`;
       try {
         teacherScoresCache = await window.loadScoresFromFirebase();
         renderTeacherTable();
       } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-rose-600 font-semibold">Lỗi tải dữ liệu. Hãy kiểm tra quyền truy cập Firestore Database.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-rose-600 font-semibold">Lỗi tải dữ liệu. Hãy kiểm tra quyền truy cập Firestore Database.</td></tr>`;
       }
     }
 
